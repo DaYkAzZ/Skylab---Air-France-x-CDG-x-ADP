@@ -13,6 +13,7 @@ Point d'entrée unique. **Toute nouvelle session (humaine ou IA) commence ici**,
 - [État du projet](etat-projet.md): ce qui marche, ce qui manque, prochaines étapes — à lire en premier
 - [Vision & contexte](vision.md): partenaires, public, objectifs du Lab
 - [Architecture technique](architecture.md): stack, arborescence, flux de données, commandes
+- [Direction artistique](direction-artistique.md): DA « Livrée & Signalétique », palette, typo, composants, logos, livrée 3D
 - [Scènes & animations](scenes-animations.md): mise en scène des quiz (vol, crash, métiers), perfs
 - [Contenu pédagogique](contenu-pedagogique.md): parcours, missions, types de questions, comment en ajouter
 - [Gamification](gamification.md): XP, grades, badges, vies, étoiles, série

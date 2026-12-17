@@ -269,7 +269,7 @@ export default function RampScene({ event, accent = '#38bdf8', tier }) {
 
       {/* avion au poste, nez vers la caméra */}
       <group ref={plane} position={[0, 1.18, -3.5]} rotation={[0, Math.PI, 0]} scale={1.6}>
-        <Plane accent={accent} gear={gear} engines={engines} />
+        <Plane gear={gear} engines={engines} />
       </group>
 
       {/* tapis élévateur (belt loader) */}

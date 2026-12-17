@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { sfx } from '../lib/audio.js'
+import { Pictogram, Stripes } from './ui.jsx'
 
+// Écran de résultat : une carte d'embarquement avec talon détachable.
 export default function Result({ unit, dest, stats, summary, onExit, onNext }) {
   const [shown, setShown] = useState(0)
   const [xp, setXp] = useState(0)
@@ -30,69 +32,88 @@ export default function Result({ unit, dest, stats, summary, onExit, onNext }) {
 
   return (
     <div className="overlay">
-      <div className="card result-card">
-        <div className="boarding">
-          <span>CDG</span>
-          <span className="dash">— ✈ —</span>
-          <span>{dest}</span>
-        </div>
-        <h2>Atterrissage réussi !</h2>
-        <p className="muted">
-          {unit.icon} {unit.title}
-        </p>
-
-        <div className="stars">
-          {[1, 2, 3].map((n) => (
-            <span key={n} className={`star ${n <= shown ? 'on' : ''}`}>
-              ★
-            </span>
-          ))}
-        </div>
-
-        <div className="stat-grid">
-          <div className="stat">
-            <b>+{xp}</b>
-            <span>XP</span>
+      <div className="pass">
+        <div className="pass-main">
+          <div className="pass-head">
+            <span className="caps-label">Boarding pass · Carte d'embarquement</span>
+            <span className="status-pill ok">LANDED</span>
           </div>
-          <div className="stat">
-            <b>{Math.round(summary.accuracy * 100)}%</b>
-            <span>Précision</span>
-          </div>
-          <div className="stat">
-            <b>🔥 {stats.maxCombo}</b>
-            <span>Meilleur combo</span>
-          </div>
-        </div>
-
-        {summary.levelUp && (
-          <div className="levelup">
-            <div className="lu-icon">{summary.levelUp.icon}</div>
+          <div className="pass-route">
             <div>
-              <div className="lu-label">Promotion ! Niveau {summary.levelUp.level}</div>
-              <div className="lu-title">{summary.levelUp.title}</div>
+              <span className="caps-label">From</span>
+              <b>CDG</b>
+            </div>
+            <Pictogram name="flight" />
+            <div>
+              <span className="caps-label">To</span>
+              <b>{dest}</b>
             </div>
           </div>
-        )}
+          <h2>Mission accomplie</h2>
+          <p className="muted">{unit.title}</p>
 
-        {summary.newBadges.length > 0 && (
-          <div className="new-badges">
-            {summary.newBadges.map((b) => (
-              <div key={b.id} className="badge-pill">
-                <span>{b.icon}</span> {b.title}
-              </div>
+          <div className="stars" aria-label={`${summary.stars} étoiles sur 3`}>
+            {[1, 2, 3].map((n) => (
+              <span key={n} className={`star ${n <= shown ? 'on' : ''}`}>
+                <Pictogram name="star" />
+              </span>
             ))}
           </div>
-        )}
 
-        <div className="row">
-          <button className="btn ghost" onClick={onExit}>
-            Retour au hangar
-          </button>
-          {onNext && (
-            <button className="btn primary" onClick={onNext}>
-              Mission suivante →
-            </button>
+          <div className="pass-fields">
+            <div>
+              <span className="caps-label">XP</span>
+              <b className="mono">+{xp}</b>
+            </div>
+            <div>
+              <span className="caps-label">Précision</span>
+              <b className="mono">{Math.round(summary.accuracy * 100)}%</b>
+            </div>
+            <div>
+              <span className="caps-label">Combo max</span>
+              <b className="mono">{stats.maxCombo}</b>
+            </div>
+          </div>
+
+          {summary.levelUp && (
+            <div className="levelup">
+              <Stripes count={summary.levelUp.stripes} />
+              <div>
+                <span className="caps-label">Promotion · Niveau {summary.levelUp.level}</span>
+                <b>{summary.levelUp.title}</b>
+              </div>
+            </div>
           )}
+
+          {summary.newBadges.length > 0 && (
+            <div className="new-badges">
+              {summary.newBadges.map((b) => (
+                <span key={b.id} className="badge-pill">
+                  <Pictogram name={b.icon} /> {b.title}
+                </span>
+              ))}
+            </div>
+          )}
+
+          <div className="row">
+            <button className="btn btn-outline" onClick={onExit}>
+              Retour au hangar
+            </button>
+            {onNext && (
+              <button className="btn btn-primary" onClick={onNext}>
+                Mission suivante
+              </button>
+            )}
+          </div>
+        </div>
+        <div className="pass-stub">
+          <span className="caps-label">Flight</span>
+          <b className="mono">SKY{unit.track === 'english' ? 1 : 2}0X</b>
+          <span className="caps-label">Gate</span>
+          <b className="mono">K42</b>
+          <span className="caps-label">Seat</span>
+          <b className="mono">4A</b>
+          <div className="barcode" />
         </div>
       </div>
     </div>

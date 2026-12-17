@@ -15,6 +15,6 @@ tags: [vision, skylab]
   2. cours de **physique** (physique du vol) ;
   3. plateforme d'**adhésion / inscription** au programme.
 - **Ton :** fun, très visuel, animations scénarisées (bonne réponse = réussite spectaculaire, erreur = incident spectaculaire mais bienveillant).
-- **Marque :** les partenaires sont cités en texte uniquement, aucun logo officiel intégré tant que la charte n'est pas fournie.
+- **Marque :** logos officiels déposés dans `public/brand/` (fichiers fournis par l'équipe), affichés dans la bande « En partenariat avec » ; règles d'usage dans [Direction artistique](direction-artistique.md).
 
 Related: [État du projet](etat-projet.md), [Contenu pédagogique](contenu-pedagogique.md)

@@ -1,0 +1,174 @@
+/* =====================================================================
+   SkyLab English — design tokens (DA "Livrée & Signalétique")
+   Voir docs/direction-artistique.md pour la justification et les sources.
+
+   Légende des commentaires :
+     [vérifié]  valeur lue dans un fichier logo public (Wikimedia Commons)
+     [estimé]   valeur d'inspiration, non publiée officiellement par la marque
+   Les couleurs "logo" ne servent QU'AUX logos ; l'UI utilise les tokens
+   sémantiques (--ink, --paper, --accent, ...).
+   ===================================================================== */
+
+/* Polices libres (OFL) — Google Fonts
+   - Archivo  : titres, en largeur étendue (écho au mot-symbole étendu Air France)
+   - Hind     : texte courant, humaniste lisible (proche esprit Frutiger / Roissy CDG)
+   - B612 Mono: chiffres, codes, tableau des départs (police d'écrans cockpit Airbus) */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=B612+Mono:wght@400;700&family=Hind:wght@400;500;600;700&display=swap');
+
+:root {
+  /* ---------- Couleurs de marque (référence, usage logo / livrée) ---------- */
+  --af-navy-logo: #051039;      /* [vérifié] Air France, SVG Commons */
+  --af-red-logo: #ff0000;       /* [vérifié] Air France, SVG Commons (rouge pur, réservé au logo) */
+  --af-navy-alt: #002157;       /* [estimé] PMS 281 C selon brandpalettes.com */
+  --adp-indigo: #28297d;        /* [vérifié] Groupe ADP, SVG Commons */
+  --pa-indigo: #2a2a7e;         /* [vérifié] Paris Aéroport, SVG Commons */
+  --pa-orange: #e74011;         /* [vérifié] Paris Aéroport, SVG Commons */
+
+  /* ---------- Palette UI ---------- */
+  /* Encres (bleus) */
+  --navy-950: #030a26;          /* fond nuit / scènes 3D */
+  --navy-900: #051039;          /* = bleu Air France : encre principale, fonds sombres */
+  --navy-800: #0b1a52;
+  --navy-700: #16267a;
+  --indigo-600: #28297d;        /* = indigo ADP : liens, sélection, focus */
+  --indigo-400: #5c5fb8;
+  --indigo-100: #e4e5f4;
+
+  /* Rouge signal (dérivé du rouge AF, ajusté pour le texte/contraste) [estimé] */
+  --red-600: #d7141f;
+  --red-500: #e5212b;
+  --red-100: #fde7e8;
+
+  /* Orange Paris Aéroport — accent rare (1 élément par écran max) */
+  --orange-500: #e74011;
+  --orange-100: #fde9e1;
+
+  /* Neutres "livrée" et "tarmac" */
+  --paper: #f7f6f2;             /* blanc livrée (Eurowhite chaud) [estimé] */
+  --paper-2: #eeece6;           /* cartes, zones secondaires */
+  --white: #ffffff;
+  --concrete-300: #c9ccd3;      /* béton de piste */
+  --concrete-500: #8a8f9c;
+  --tarmac-700: #3a3f4b;
+  --tarmac-900: #16181e;        /* fond split-flap */
+
+  /* Signalétique aéroport [estimé] */
+  --sign-yellow: #ffc72c;       /* jaune directionnel (portes, embarquement) */
+  --sign-black: #111216;
+
+  /* Statuts (inspirés du balisage lumineux) */
+  --ok: #138a4b;                /* vert axe de taxiway */
+  --ok-bg: #e3f4ea;
+  --warn: #c98a00;              /* ambre "DELAYED" */
+  --warn-bg: #fff3d6;
+  --ko: var(--red-600);
+  --ko-bg: var(--red-100);
+  --info: var(--indigo-600);
+
+  /* ---------- Rôles sémantiques (thème clair = défaut 2D) ---------- */
+  --bg: var(--paper);
+  --surface: var(--white);
+  --surface-2: var(--paper-2);
+  --ink: var(--navy-900);       /* texte principal */
+  --ink-2: #3b4566;             /* texte secondaire */
+  --ink-3: #6b7391;             /* légendes, métadonnées */
+  --line: #d9dbe3;              /* filets 1px */
+  --line-strong: var(--navy-900);
+  --accent: var(--red-600);     /* CTA principal (une seule fois par écran) */
+  --accent-ink: var(--white);
+  --focus: var(--indigo-600);
+
+  /* ---------- Typographie ---------- */
+  --font-display: 'Archivo', 'Arial Narrow', Arial, sans-serif;
+  --font-text: 'Hind', 'Frutiger', 'Segoe UI', Arial, sans-serif;
+  --font-mono: 'B612 Mono', 'Consolas', ui-monospace, monospace;
+
+  --display-stretch: 125%;      /* font-stretch pour Archivo (axe wdth) */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-black: 800;
+
+  /* Échelle (ratio ~1.25), en rem */
+  --fs-xs: 0.75rem;     /* 12 */
+  --fs-sm: 0.875rem;    /* 14 */
+  --fs-md: 1rem;        /* 16 */
+  --fs-lg: 1.25rem;     /* 20 */
+  --fs-xl: 1.5625rem;   /* 25 */
+  --fs-2xl: 1.953rem;   /* 31 */
+  --fs-3xl: 2.441rem;   /* 39 */
+  --fs-4xl: clamp(2.6rem, 5.5vw, 4.2rem);
+
+  --lh-tight: 1.05;
+  --lh-snug: 1.25;
+  --lh-text: 1.55;
+  --tracking-caps: 0.08em;      /* libellés en capitales (signalétique) */
+  --tracking-flap: 0.04em;
+
+  /* ---------- Espacements (base 4px) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --content-max: 1200px;
+
+  /* ---------- Rayons : sobres, façon panneau / carte d'embarquement ---------- */
+  --r-0: 0;
+  --r-1: 2px;                   /* badges, tuiles split-flap */
+  --r-2: 4px;                   /* boutons, champs */
+  --r-3: 8px;                   /* cartes */
+  --r-pill: 999px;              /* uniquement pastilles de statut */
+
+  /* ---------- Bordures & ombres (pas de glow, pas de blur) ---------- */
+  --hairline: 1px solid var(--line);
+  --rule-strong: 2px solid var(--line-strong);
+  --shadow-1: 0 1px 0 rgba(5, 16, 57, 0.06), 0 1px 2px rgba(5, 16, 57, 0.08);
+  --shadow-2: 0 2px 4px rgba(5, 16, 57, 0.06), 0 8px 24px rgba(5, 16, 57, 0.08);
+  --shadow-3: 0 12px 40px rgba(3, 10, 38, 0.18);   /* modales uniquement */
+  --focus-ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus);
+
+  /* ---------- Mouvement ---------- */
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-flap: cubic-bezier(0.5, 0, 0.75, 0);
+  --dur-fast: 120ms;
+  --dur-base: 220ms;
+  --dur-flap: 70ms;             /* par caractère du split-flap */
+
+  /* ---------- Logos partenaires ---------- */
+  --logo-h: 28px;               /* hauteur optique commune (desktop) */
+  --logo-h-sm: 20px;            /* mobile */
+  --logo-clear: calc(var(--logo-h) * 0.5); /* zone de protection minimale (convention, à valider) */
+
+  /* ---------- 3D (copier dans les matériaux Three.js) ---------- */
+  --livery-white: #f4f4f1;
+  --livery-belly: #e6e7ea;
+  --livery-navy: #051039;
+  --livery-red: #e1141c;
+  --sky-zenith: #5d7fae;
+  --sky-horizon: #d9e1e8;
+  --sky-night: #030a26;
+  --light-taxi-edge: #2f6bff;   /* feux de bord de taxiway (bleus) */
+  --light-taxi-center: #19c46a; /* axe de taxiway (vert) */
+  --light-stopbar: #ff2a2a;
+}
+
+/* Thème sombre : quiz / scènes 3D plein écran */
+[data-theme='night'] {
+  --bg: var(--navy-950);
+  --surface: var(--navy-900);
+  --surface-2: var(--navy-800);
+  --ink: #f2f3f7;
+  --ink-2: #c3c8da;
+  --ink-3: #8f96b3;
+  --line: rgba(242, 243, 247, 0.14);
+  --line-strong: #f2f3f7;
+  --focus: var(--sign-yellow);
+  --shadow-1: none;
+  --shadow-2: 0 8px 24px rgba(0, 0, 0, 0.35);
+}

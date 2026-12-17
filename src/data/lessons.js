@@ -10,13 +10,13 @@ export const TRACKS = [
     title: 'Anglais aéroportuaire',
     subtitle: 'Du comptoir d\'enregistrement à la tour de contrôle',
     color: '#38bdf8',
-    icon: '🗣️',
+    icon: 'record_voice_over',
     units: [
       {
         id: 'en-checkin',
         scene: 'terminal',
         title: 'Check-in & terminal',
-        icon: '🧳',
+        icon: 'luggage',
         desc: 'Accueillir un passager, carte d\'embarquement, bagages.',
         questions: [
           {
@@ -79,7 +79,7 @@ export const TRACKS = [
         id: 'en-nato',
         scene: 'flight',
         title: 'Alphabet OTAN & chiffres',
-        icon: '🔤',
+        icon: 'spellcheck',
         desc: 'Épeler, lire une immatriculation, les chiffres radio.',
         questions: [
           {
@@ -138,7 +138,7 @@ export const TRACKS = [
         id: 'en-ramp',
         scene: 'ramp',
         title: 'Piste & sûreté',
-        icon: '🦺',
+        icon: 'engineering',
         desc: 'Vocabulaire du tarmac, filtrage sûreté, consignes.',
         questions: [
           {
@@ -212,7 +212,7 @@ export const TRACKS = [
         id: 'en-atc',
         scene: 'flight',
         title: 'Phraséologie ATC',
-        icon: '🗼',
+        icon: 'cell_tower',
         desc: 'Autorisations, collationnement, urgences.',
         questions: [
           {
@@ -281,7 +281,7 @@ export const TRACKS = [
         id: 'en-cabin',
         scene: 'cabin',
         title: 'Cabine & annonces',
-        icon: '🧑‍✈️',
+        icon: 'airline_seat_recline_normal',
         desc: 'Annonces PNC, sécurité, relation passagers.',
         questions: [
           {
@@ -348,13 +348,13 @@ export const TRACKS = [
     title: 'Physique du vol',
     subtitle: 'Comprendre pourquoi un avion vole',
     color: '#f59e0b',
-    icon: '🧪',
+    icon: 'science',
     units: [
       {
         id: 'ph-forces',
         scene: 'forces',
         title: 'Les 4 forces',
-        icon: '⚖️',
+        icon: 'open_with',
         desc: 'Portance, poids, poussée, traînée.',
         questions: [
           {
@@ -415,7 +415,7 @@ export const TRACKS = [
         id: 'ph-wing',
         scene: 'forces',
         title: 'Portance & aile',
-        icon: '🪽',
+        icon: 'air',
         desc: 'Angle d\'incidence, décrochage, formule de portance.',
         questions: [
           {
@@ -481,7 +481,7 @@ export const TRACKS = [
         id: 'ph-atmo',
         scene: 'flight',
         title: 'Atmosphère & unités',
-        icon: '🌡️',
+        icon: 'thermostat',
         desc: 'Pression, température, pieds, nœuds, niveaux de vol.',
         questions: [
           {

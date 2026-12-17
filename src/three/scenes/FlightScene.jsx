@@ -218,13 +218,13 @@ export default function FlightScene({ event, mode = 'quiz', accent = '#0ea5e9', 
   const n = tier === 'low' ? 0.5 : 1
   return (
     <>
-      <fog attach="fog" args={['#f4b48c', 40, 170]} />
-      <hemisphereLight args={['#bfdbfe', '#f97316', 0.9]} />
-      <directionalLight position={[-20, 12, -30]} intensity={2.4} color="#ffd2a8" />
-      <directionalLight position={[10, 6, 10]} intensity={0.6} color="#93c5fd" />
+      <fog attach="fog" args={['#D9E1E8', 45, 180]} />
+      <hemisphereLight args={['#dbe6f3', '#8a94a6', 1.0]} />
+      <directionalLight position={[-20, 12, -30]} intensity={2.1} color="#FFF4E5" />
+      <directionalLight position={[10, 6, 10]} intensity={0.7} color="#cfdcec" />
       <SkyDome />
       <group>
-        <Plane ref={plane} engines={engines} gear={gear} accent={accent} />
+        <Plane ref={plane} engines={engines} gear={gear} livery={mode === 'hero' ? 'partner' : 'skylab'} />
       </group>
       {forces && (
         <ForceArrows plane={plane} arrows={arrows} />
@@ -232,8 +232,8 @@ export default function FlightScene({ event, mode = 'quiz', accent = '#0ea5e9', 
       <Particles ref={fx} max={tier === 'low' ? 400 : 900} additive getWind={wind} />
       <Particles ref={smoke} max={tier === 'low' ? 300 : 700} flat getWind={wind} />
       <pointLight ref={flash} color="#ff8a3d" intensity={0} distance={30} decay={1.5} />
-      <Clouds ref={cloudsNear} speed={speed} count={Math.round(28 * n)} area={[70, 0]} y={[-3, 5]} />
-      <Clouds ref={cloudsSea} speed={speed} count={Math.round(70 * n)} area={[160, 0]} y={[-9, -7]} sea />
+      <Clouds ref={cloudsNear} speed={speed} count={Math.round(16 * n)} area={[70, 0]} y={[-3, 5]} />
+      <Clouds ref={cloudsSea} speed={speed} count={Math.round(44 * n)} area={[160, 0]} y={[-9, -7]} sea />
       <Airport ref={airport} speed={speed} />
     </>
   )

@@ -47,7 +47,7 @@ export default function App() {
           onDone={(profile) => {
             saveProfile(profile)
             setView('dashboard')
-            showToast(`🎫 Candidature envoyée, ${profile.firstName} ! Première mission : Check-in & terminal.`)
+            showToast(`Candidature envoyée, ${profile.firstName}. Première mission : Check-in & terminal.`)
           }}
         />
       )}

@@ -1,111 +1,147 @@
 import { lazy, Suspense } from 'react'
+import { Pictogram, Flap, Partners } from './ui.jsx'
 
 const SceneHost = lazy(() => import('../three/SceneHost.jsx'))
 
 const JOBS = [
-  { icon: '🧳', title: 'Agent·e d\'escale', text: 'Enregistrement, embarquement, accueil des passagers du monde entier.' },
-  { icon: '🦺', title: 'Agent·e de piste', text: 'Chargement, guidage, pushback : la coordination se fait en anglais.' },
-  { icon: '🛂', title: 'Agent·e de sûreté', text: 'Filtrage, consignes, gestion des situations sensibles.' },
-  { icon: '🧑‍✈️', title: 'PNC / Hôtesse · Steward', text: 'Annonces, sécurité cabine, relation client à bord.' },
-  { icon: '🛩️', title: 'Pilote', text: 'Phraséologie OACI et niveau 4 d\'anglais aéronautique requis.' },
-  { icon: '🔧', title: 'Technicien·ne maintenance', text: 'Documentation technique et manuels constructeurs en anglais.' },
+  { icon: 'luggage', title: 'Agent·e d\'escale', en: 'Ground agent', text: 'Enregistrement, embarquement, accueil des passagers du monde entier.' },
+  { icon: 'engineering', title: 'Agent·e de piste', en: 'Ramp agent', text: 'Chargement, guidage, repoussage : la coordination se fait en anglais.' },
+  { icon: 'security', title: 'Agent·e de sûreté', en: 'Security officer', text: 'Inspection filtrage, consignes, gestion des situations sensibles.' },
+  { icon: 'airline_seat_recline_normal', title: 'PNC', en: 'Cabin crew', text: 'Annonces, sécurité cabine, relation client à bord.' },
+  { icon: 'flight', title: 'Pilote', en: 'Pilot', text: 'Phraséologie OACI et niveau 4 d\'anglais aéronautique requis.' },
+  { icon: 'cell_tower', title: 'Contrôleur·se aérien', en: 'Air traffic controller', text: 'Clairances, collationnement, gestion du trafic en anglais.' },
+  { icon: 'build', title: 'Maintenance', en: 'Aircraft technician', text: 'Documentation technique et manuels constructeurs en anglais.' },
+]
+
+const STEPS = [
+  ['01', 'CHECK-IN', 'Inscris-toi', 'Ton métier visé, ton niveau d\'anglais : ta candidature rejoint le programme.'],
+  ['02', 'BOARDING', 'Pilote tes missions', 'Des vols de 6 questions : QCM, messages radio à écouter, phrases à reconstruire.'],
+  ['03', 'TAKE-OFF', 'Monte en grade', 'Gagne de l\'XP et tes galons, de Passager à Commandant de bord.'],
 ]
 
 export default function Landing({ onSignup, onDemo, hasAccount, onDashboard }) {
   return (
     <div className="landing">
-      <section className="hero">
+      <section className="hero" data-theme="night">
         <Suspense fallback={<div className="hero-scene scene-fallback" />}>
           <SceneHost className="hero-scene" mode="hero" scene="flight" />
         </Suspense>
         <div className="hero-overlay" />
         <nav className="hero-nav">
-          <div className="logo">
-            <span className="logo-mark">✈</span> SkyLab <em>English</em>
-          </div>
-          <div className="row">
-            {hasAccount ? (
-              <button className="btn primary sm" onClick={onDashboard}>
-                Mon hangar →
-              </button>
-            ) : (
-              <button className="btn glass sm" onClick={onSignup}>
-                S'inscrire
-              </button>
-            )}
-          </div>
+          <Brand />
+          {hasAccount ? (
+            <button className="btn btn-secondary sm" onClick={onDashboard}>
+              Mon hangar
+            </button>
+          ) : (
+            <button className="btn btn-outline sm" onClick={onSignup}>
+              S'inscrire
+            </button>
+          )}
         </nav>
         <div className="hero-content">
-          <div className="eyebrow">Programme d'accès aux métiers de l'aérien · Paris-CDG</div>
+          <div className="sign-tag">
+            <Pictogram name="flight_takeoff" />
+            <span>Départs · Programme métiers de l'aérien</span>
+          </div>
           <h1>
-            Ton anglais
+            Ton anglais,
             <br />
-            <span className="grad">prêt au décollage.</span>
+            prêt au décollage.
           </h1>
           <p>
-            Le lab d'e-learning gamifié pour les jeunes qui visent les métiers de l'aéroport et de l'aviation. Anglais
-            opérationnel, physique du vol, missions en 3D : une bonne réponse et ton avion part en tonneau, une erreur et
-            c'est le crash.
+            Le lab d'e-learning des jeunes qui visent l'aéroport et l'aviation : anglais opérationnel, physique du vol,
+            missions en 3D dans les vrais lieux du métier, du comptoir d'enregistrement à la cabine.
           </p>
           <div className="row">
-            <button className="btn primary big" onClick={onSignup}>
+            <button className="btn btn-primary big" onClick={onSignup}>
               Rejoindre le programme
             </button>
-            <button className="btn glass big" onClick={onDemo}>
-              ▶ Essayer une mission
+            <button className="btn btn-outline big" onClick={onDemo}>
+              Essayer une mission
             </button>
           </div>
-          <div className="partners">
-            En partenariat avec <b>Groupe ADP</b> · <b>Paris-Charles de Gaulle</b> · <b>Air France</b>
+        </div>
+        <div className="hero-board">
+          <div className="board-row">
+            <Flap text="SKY101" tone="yellow" />
+            <Flap text="CDG → JFK" />
+            <Flap text="BOARDING" tone="green" />
           </div>
         </div>
       </section>
 
+      <Partners />
+
       <section className="section">
-        <h2>Comment ça marche ?</h2>
+        <header className="section-head">
+          <span className="caps-label">How it works / Comment ça marche</span>
+          <h2>Trois étapes jusqu'à la porte</h2>
+        </header>
         <div className="steps">
-          <div className="card step">
-            <span className="step-n">01</span>
-            <h3>Inscris-toi</h3>
-            <p>Dis-nous quel métier te fait rêver et ton niveau d'anglais. Ta candidature rejoint le programme.</p>
-          </div>
-          <div className="card step">
-            <span className="step-n">02</span>
-            <h3>Pilote tes missions</h3>
-            <p>Des vols courts de 6 questions : QCM, écoute de messages radio, phrases à reconstruire.</p>
-          </div>
-          <div className="card step">
-            <span className="step-n">03</span>
-            <h3>Monte en grade</h3>
-            <p>Gagne de l'XP, débloque des badges et passe de Passager à Commandant de bord.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <h2>Les métiers visés</h2>
-        <div className="jobs">
-          {JOBS.map((j) => (
-            <div key={j.title} className="card job">
-              <span className="job-icon">{j.icon}</span>
-              <h3>{j.title}</h3>
-              <p>{j.text}</p>
+          {STEPS.map(([n, code, title, text]) => (
+            <div key={n} className="card step">
+              <div className="step-top">
+                <span className="mono step-n">{n}</span>
+                <span className="caps-label">{code}</span>
+              </div>
+              <h3>{title}</h3>
+              <p>{text}</p>
             </div>
           ))}
         </div>
       </section>
 
-      <section className="section cta">
-        <div className="card cta-card">
-          <h2>Prêt·e pour l'embarquement ?</h2>
-          <p>Gratuit, accessible sur mobile et ordinateur, à ton rythme.</p>
-          <button className="btn primary big" onClick={onSignup}>
+      <section className="section">
+        <header className="section-head">
+          <span className="caps-label">Careers / Métiers</span>
+          <h2>Les métiers visés</h2>
+        </header>
+        <div className="jobs">
+          {JOBS.map((j) => (
+            <div key={j.title} className="card job">
+              <Pictogram name={j.icon} tile />
+              <div>
+                <h3>{j.title}</h3>
+                <span className="caps-label">{j.en}</span>
+                <p>{j.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="cta-band" data-theme="night">
+          <div>
+            <span className="caps-label">Last call / Dernier appel</span>
+            <h2>Prêt·e pour l'embarquement ?</h2>
+            <p>Gratuit, sur mobile et ordinateur, à ton rythme.</p>
+          </div>
+          <button className="btn btn-primary big" onClick={onSignup}>
             Je m'inscris
           </button>
         </div>
       </section>
 
-      <footer className="foot">SkyLab English · Prototype v0.1</footer>
+      <footer className="foot">
+        <Brand small />
+        <span className="mono">PROTOTYPE v0.3</span>
+      </footer>
     </div>
+  )
+}
+
+export function Brand({ small = false, onClick }) {
+  const Tag = onClick ? 'button' : 'div'
+  return (
+    <Tag className={`brand ${small ? 'small' : ''}`} onClick={onClick}>
+      <span className="brand-mark">
+        <Pictogram name="flight" />
+      </span>
+      <span className="brand-name">
+        SKYLAB<em>ENGLISH</em>
+      </span>
+    </Tag>
   )
 }

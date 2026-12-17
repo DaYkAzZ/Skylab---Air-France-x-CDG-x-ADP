@@ -5,24 +5,24 @@ import { TRACKS, ALL_UNITS } from '../data/lessons.js'
 const KEY = 'skylab.v1'
 
 export const RANKS = [
-  { level: 1, xp: 0, title: 'Passager', icon: '🎫' },
-  { level: 2, xp: 100, title: 'Stagiaire piste', icon: '🦺' },
-  { level: 3, xp: 250, title: 'Agent d\'escale', icon: '🧳' },
-  { level: 4, xp: 450, title: 'Élève pilote', icon: '🛩️' },
-  { level: 5, xp: 700, title: 'Copilote', icon: '🧑‍✈️' },
-  { level: 6, xp: 1000, title: 'Commandant de bord', icon: '⭐' },
-  { level: 7, xp: 1400, title: 'Instructeur', icon: '🎖️' },
-  { level: 8, xp: 2000, title: 'Légende du ciel', icon: '🏆' },
+  { level: 1, xp: 0, title: 'Passager', stripes: 1 },
+  { level: 2, xp: 100, title: 'Stagiaire piste', stripes: 1 },
+  { level: 3, xp: 250, title: 'Agent d\'escale', stripes: 2 },
+  { level: 4, xp: 450, title: 'Élève pilote', stripes: 2 },
+  { level: 5, xp: 700, title: 'Copilote', stripes: 3 },
+  { level: 6, xp: 1000, title: 'Commandant de bord', stripes: 3 },
+  { level: 7, xp: 1400, title: 'Instructeur', stripes: 4 },
+  { level: 8, xp: 2000, title: 'Légende du ciel', stripes: 4 },
 ]
 
 export const BADGES = [
-  { id: 'first', title: 'Premier vol', icon: '🛫', desc: 'Terminer une première mission' },
-  { id: 'perfect', title: 'Sans turbulence', icon: '💎', desc: 'Une mission sans aucune erreur' },
-  { id: 'combo5', title: 'Pilote automatique', icon: '🔥', desc: 'Combo de 5 bonnes réponses' },
-  { id: 'phoenix', title: 'Phénix', icon: '🐦‍🔥', desc: 'Finir une mission après 2 crashs' },
-  { id: 'english', title: 'Fluent in Aviation', icon: '🇬🇧', desc: 'Terminer tout le parcours anglais' },
-  { id: 'physics', title: 'Newton des airs', icon: '🍎', desc: 'Terminer tout le parcours physique' },
-  { id: 'streak3', title: 'Long-courrier', icon: '📆', desc: '3 jours d\'affilée' },
+  { id: 'first', title: 'Premier vol', icon: 'flight_takeoff', desc: 'Terminer une première mission' },
+  { id: 'perfect', title: 'Sans turbulence', icon: 'verified', desc: 'Une mission sans aucune erreur' },
+  { id: 'combo5', title: 'Pilote automatique', icon: 'local_fire_department', desc: 'Combo de 5 bonnes réponses' },
+  { id: 'phoenix', title: 'Phénix', icon: 'restart_alt', desc: 'Finir une mission après 2 crashs' },
+  { id: 'english', title: 'Fluent in Aviation', icon: 'translate', desc: 'Terminer tout le parcours anglais' },
+  { id: 'physics', title: 'Newton des airs', icon: 'science', desc: 'Terminer tout le parcours physique' },
+  { id: 'streak3', title: 'Long-courrier', icon: 'calendar_month', desc: '3 jours d\'affilée' },
 ]
 
 // Une destination par mission : chaque leçon est un « vol » depuis CDG.

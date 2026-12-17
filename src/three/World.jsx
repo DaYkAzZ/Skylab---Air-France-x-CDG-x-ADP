@@ -4,7 +4,8 @@ import * as THREE from 'three'
 import { Instances } from './common/Instances.jsx'
 
 // Ciel dégradé (shader) — palette « golden hour ».
-export function SkyDome({ top = '#0b1d4a', mid = '#3b6fd6', horizon = '#ffb27a' }) {
+// « Ciel de Roissy » (DA §9) : zénith bleu gris, horizon brumeux, soleil bas et froid.
+export function SkyDome({ top = '#4F6F9C', mid = '#7F9BC0', horizon = '#D9E1E8' }) {
   const uniforms = useMemo(
     () => ({
       top: { value: new THREE.Color(top) },
@@ -25,11 +26,11 @@ export function SkyDome({ top = '#0b1d4a', mid = '#3b6fd6', horizon = '#ffb27a' 
           void main(){
             float h = vP.y;
             vec3 col = h > 0.0 ? mix(mix(horizon, mid, smoothstep(0.0, 0.25, h)), top, smoothstep(0.25, 0.9, h))
-                               : mix(horizon, vec3(0.55,0.5,0.6), smoothstep(0.0,-0.3,h));
+                               : mix(horizon, vec3(0.62,0.66,0.7), smoothstep(0.0,-0.3,h));
             // halo du soleil
             vec3 sun = normalize(vec3(-0.6, 0.08, -1.0));
             float d = max(dot(vP, sun), 0.0);
-            col += vec3(1.0,0.75,0.45) * pow(d, 64.0) * 1.6 + vec3(1.0,0.55,0.3) * pow(d, 6.0) * 0.35;
+            col += vec3(1.0,0.96,0.9) * pow(d, 96.0) * 1.2 + vec3(1.0,0.95,0.88) * pow(d, 8.0) * 0.18;
             gl_FragColor = vec4(col, 1.0);
           }`}
       />
@@ -40,8 +41,8 @@ export function SkyDome({ top = '#0b1d4a', mid = '#3b6fd6', horizon = '#ffb27a' 
 const puffGeo = new THREE.IcosahedronGeometry(1, 1)
 const puffMat = new THREE.MeshStandardMaterial({
   color: '#ffffff',
-  emissive: '#ffd9c2',
-  emissiveIntensity: 0.18,
+  emissive: '#e9eef4',
+  emissiveIntensity: 0.22,
   roughness: 1,
   flatShading: true,
 })

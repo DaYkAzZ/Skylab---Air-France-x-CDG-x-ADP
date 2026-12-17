@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Pictogram, Partners } from './ui.jsx'
 
 const JOB_OPTIONS = ['Agent·e d\'escale', 'Agent·e de piste', 'Agent·e de sûreté', 'PNC', 'Pilote', 'Contrôleur·se aérien', 'Maintenance', 'Je ne sais pas encore']
 const SITUATIONS = ['Lycéen·ne', 'Étudiant·e', 'Demandeur·se d\'emploi', 'En reconversion', 'Salarié·e', 'Autre']
@@ -65,21 +66,18 @@ export default function Signup({ onDone, onCancel }) {
 
   return (
     <div className="signup">
-      <div className="signup-bg" />
+
       <div className="card signup-card">
-        <button className="icon-btn close" onClick={onCancel}>
-          ✕
+        <button className="icon-btn close" onClick={onCancel} title="Fermer">
+          <Pictogram name="close" />
         </button>
-        <div className="boarding small">
-          <span>Carte d'embarquement</span>
-          <span className="dash">SkyLab · Programme 2027</span>
-        </div>
+        <span className="caps-label">Check-in · Programme SkyLab 2027</span>
         <h2>Rejoindre le programme</h2>
 
         <div className="stepper">
           {STEPS.map((s, i) => (
             <div key={s} className={`st ${i <= step ? 'on' : ''}`}>
-              <span>{i < step ? '✓' : i + 1}</span>
+              <span className="mono">{i < step ? <Pictogram name="check" /> : i + 1}</span>
               {s}
             </div>
           ))}
@@ -167,12 +165,12 @@ export default function Signup({ onDone, onCancel }) {
 
         <div className="row end">
           {step > 0 && (
-            <button className="btn ghost" onClick={() => setStep(step - 1)}>
-              ← Retour
+            <button className="btn btn-outline" onClick={() => setStep(step - 1)}>
+              Retour
             </button>
           )}
-          <button className="btn primary" onClick={next}>
-            {step < STEPS.length - 1 ? 'Continuer →' : 'Envoyer ma candidature ✈'}
+          <button className="btn btn-primary" onClick={next}>
+            {step < STEPS.length - 1 ? 'Continuer' : 'Envoyer ma candidature'}
           </button>
         </div>
       </div>

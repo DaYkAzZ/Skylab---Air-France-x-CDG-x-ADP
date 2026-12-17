@@ -253,7 +253,7 @@ export default function TerminalScene({ event, accent = '#38bdf8', dest = 'JFK',
         <meshStandardMaterial color="#94a3b8" metalness={0.6} roughness={0.3} />
       </Instances>
       <group ref={outside} scale={0.6}>
-        <Plane accent={accent} />
+        <Plane />
       </group>
 
       {/* tableau des départs */}

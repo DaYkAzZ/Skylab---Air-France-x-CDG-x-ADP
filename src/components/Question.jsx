@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { speak, sfx } from '../lib/audio.js'
+import { Pictogram } from './ui.jsx'
 
 // Affiche une question et remonte la réponse choisie via onChange(value | null).
 // value : index (mcq/listen) ou tableau de mots (order).
@@ -33,17 +34,18 @@ export default function Question({ q, locked, onChange }) {
   return (
     <div className="question">
       <div className="q-kind">
-        {q.type === 'listen' ? '🎧 Écoute' : q.type === 'order' ? '🧩 Construis la phrase' : '✈️ Choisis la bonne réponse'}
+        <Pictogram name={q.type === 'listen' ? 'headphones' : q.type === 'order' ? 'reorder' : 'checklist'} />
+        {q.type === 'listen' ? 'Listening · Écoute' : q.type === 'order' ? 'Word order · Construis la phrase' : 'Choose · Choisis la bonne réponse'}
       </div>
       <h2 className="q-prompt">{q.prompt}</h2>
 
       {q.type === 'listen' && (
         <div className="listen-row">
           <button className="speaker" onClick={() => speak(q.say)} title="Réécouter">
-            🔊
+            <Pictogram name="volume_up" size={30} />
           </button>
           <button className="speaker slow" onClick={() => speak(q.say, 0.6)} title="Ralenti">
-            🐢
+            <Pictogram name="slow_motion_video" size={22} />
           </button>
           <span className="hint">Écoutez le message radio / l'annonce</span>
         </div>

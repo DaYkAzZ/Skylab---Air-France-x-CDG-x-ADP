@@ -14,6 +14,7 @@ export const TRACKS = [
     units: [
       {
         id: 'en-checkin',
+        scene: 'terminal',
         title: 'Check-in & terminal',
         icon: '🧳',
         desc: 'Accueillir un passager, carte d\'embarquement, bagages.',
@@ -66,6 +67,7 @@ export const TRACKS = [
           },
           {
             type: 'mcq',
+            scene: 'cabin',
             prompt: 'Quel mot désigne le bagage que l\'on garde avec soi en cabine ?',
             choices: ['Hold luggage', 'Carry-on (hand luggage)', 'Checked bag', 'Cargo'],
             answer: 1,
@@ -75,6 +77,7 @@ export const TRACKS = [
       },
       {
         id: 'en-nato',
+        scene: 'flight',
         title: 'Alphabet OTAN & chiffres',
         icon: '🔤',
         desc: 'Épeler, lire une immatriculation, les chiffres radio.',
@@ -88,6 +91,7 @@ export const TRACKS = [
           },
           {
             type: 'mcq',
+            scene: 'ramp',
             prompt: 'L\'immatriculation F-GKXA se lit :',
             choices: [
               'Foxtrot Golf Kilo X-ray Alfa',
@@ -132,6 +136,7 @@ export const TRACKS = [
       },
       {
         id: 'en-ramp',
+        scene: 'ramp',
         title: 'Piste & sûreté',
         icon: '🦺',
         desc: 'Vocabulaire du tarmac, filtrage sûreté, consignes.',
@@ -157,6 +162,7 @@ export const TRACKS = [
           },
           {
             type: 'order',
+            scene: 'security',
             prompt: 'Au poste de sûreté : « Veuillez retirer votre ceinture et vos chaussures. »',
             words: ['remove', 'Please', 'belt', 'your', 'and', 'shoes', 'take', 'your'],
             answer: ['Please', 'remove', 'your', 'belt', 'and', 'your', 'shoes'],
@@ -177,6 +183,7 @@ export const TRACKS = [
           {
             type: 'listen',
             say: 'Liquids must be in containers of one hundred millilitres or less.',
+            scene: 'security',
             prompt: 'Quelle est la règle annoncée ?',
             choices: [
               'Liquides interdits',
@@ -203,12 +210,14 @@ export const TRACKS = [
       },
       {
         id: 'en-atc',
+        scene: 'flight',
         title: 'Phraséologie ATC',
         icon: '🗼',
         desc: 'Autorisations, collationnement, urgences.',
         questions: [
           {
             type: 'mcq',
+            scene: 'ramp',
             prompt: '« Hold short of runway two seven left » veut dire :',
             choices: [
               'Décollez de la piste 27L',
@@ -234,6 +243,7 @@ export const TRACKS = [
           },
           {
             type: 'mcq',
+            scene: 'ramp',
             prompt: '« Line up and wait » signifie :',
             choices: [
               'Faites la queue au comptoir',
@@ -269,6 +279,7 @@ export const TRACKS = [
       },
       {
         id: 'en-cabin',
+        scene: 'cabin',
         title: 'Cabine & annonces',
         icon: '🧑‍✈️',
         desc: 'Annonces PNC, sécurité, relation passagers.',
@@ -314,6 +325,7 @@ export const TRACKS = [
           },
           {
             type: 'mcq',
+            scene: 'terminal',
             prompt: '« The flight has been delayed » signifie :',
             choices: ['Le vol est annulé', 'Le vol est retardé', 'Le vol est complet', 'Le vol est dérouté'],
             answer: 1,
@@ -340,6 +352,7 @@ export const TRACKS = [
     units: [
       {
         id: 'ph-forces',
+        scene: 'forces',
         title: 'Les 4 forces',
         icon: '⚖️',
         desc: 'Portance, poids, poussée, traînée.',
@@ -400,6 +413,7 @@ export const TRACKS = [
       },
       {
         id: 'ph-wing',
+        scene: 'forces',
         title: 'Portance & aile',
         icon: '🪽',
         desc: 'Angle d\'incidence, décrochage, formule de portance.',
@@ -465,6 +479,7 @@ export const TRACKS = [
       },
       {
         id: 'ph-atmo',
+        scene: 'flight',
         title: 'Atmosphère & unités',
         icon: '🌡️',
         desc: 'Pression, température, pieds, nœuds, niveaux de vol.',
@@ -523,4 +538,7 @@ export const TRACKS = [
 ]
 
 export const ALL_UNITS = TRACKS.flatMap((t) => t.units.map((u) => ({ ...u, track: t.id, trackColor: t.color })))
+
+// Scène 3D jouée pour une question : celle de la question, sinon celle de la mission.
+export const sceneFor = (unit, q) => q?.scene || unit.scene || 'flight'
 export const findUnit = (id) => ALL_UNITS.find((u) => u.id === id)

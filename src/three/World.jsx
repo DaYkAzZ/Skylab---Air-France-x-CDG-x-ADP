@@ -1,6 +1,7 @@
 import { forwardRef, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
+import { Instances } from './common/Instances.jsx'
 
 // Ciel dégradé (shader) — palette « golden hour ».
 export function SkyDome({ top = '#0b1d4a', mid = '#3b6fd6', horizon = '#ffb27a' }) {
@@ -53,48 +54,48 @@ function makeCloud(rand) {
   }))
 }
 
-// Nuages qui défilent vers la caméra pour donner la sensation de vitesse.
+const m4 = new THREE.Object3D()
+
+// Nuages qui défilent vers la caméra (sensation de vitesse).
+// Optimisé : un seul InstancedMesh pour toutes les « bouffées » = 1 draw call.
 export const Clouds = forwardRef(function Clouds({ count = 26, area = [60, 12], y = [-3, 6], speed, sea = false }, ref) {
-  const groups = useRef([])
-  const clouds = useMemo(() => {
+  const mesh = useRef()
+  const { clouds, total } = useMemo(() => {
     let seed = sea ? 7 : 3
     const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647)
-    return Array.from({ length: count }, () => {
+    let total = 0
+    const clouds = Array.from({ length: count }, () => {
       let x = (rand() - 0.5) * area[0]
       if (!sea && Math.abs(x) < 10) x += Math.sign(x || 1) * 10 // dégage le couloir de l'avion et de la caméra
-      return {
-        x,
-        y: y[0] + rand() * (y[1] - y[0]),
-        z: -140 + rand() * 155,
-        scale: sea ? 2.5 + rand() * 2.5 : 0.8 + rand() * 1.4,
-        puffs: makeCloud(rand),
-      }
+      const sc = sea ? 2.5 + rand() * 2.5 : 0.8 + rand() * 1.4
+      const puffs = makeCloud(rand)
+      total += puffs.length
+      return { x, y: y[0] + rand() * (y[1] - y[0]), z: -140 + rand() * 155, sx: sc, sy: sc * (sea ? 0.45 : 0.75), puffs }
     })
+    return { clouds, total }
   }, [count, sea])
 
   useFrame((_, dt) => {
-    const v = speed.current * Math.min(dt, 0.05)
-    groups.current.forEach((g, i) => {
-      if (!g) return
-      g.position.z += v * (sea ? 0.6 : 1)
-      if (g.position.z > 15) g.position.z -= 155
-    })
+    const m = mesh.current
+    if (!m) return
+    const v = speed.current * Math.min(dt, 0.05) * (sea ? 0.6 : 1)
+    let i = 0
+    for (const cl of clouds) {
+      cl.z += v
+      if (cl.z > 15) cl.z -= 155
+      for (const p of cl.puffs) {
+        m4.position.set(cl.x + p.p[0] * cl.sx, cl.y + p.p[1] * cl.sy, cl.z + p.p[2] * cl.sx)
+        m4.scale.set(p.s * cl.sx, p.s * cl.sy, p.s * cl.sx)
+        m4.updateMatrix()
+        m.setMatrixAt(i++, m4.matrix)
+      }
+    }
+    m.instanceMatrix.needsUpdate = true
   })
 
   return (
     <group ref={ref}>
-      {clouds.map((cl, i) => (
-        <group
-          key={i}
-          ref={(el) => (groups.current[i] = el)}
-          position={[cl.x, cl.y, cl.z]}
-          scale={[cl.scale, cl.scale * (sea ? 0.45 : 0.75), cl.scale]}
-        >
-          {cl.puffs.map((p, j) => (
-            <mesh key={j} geometry={puffGeo} material={puffMat} position={p.p} scale={p.s} />
-          ))}
-        </group>
-      ))}
+      <instancedMesh ref={mesh} args={[puffGeo, puffMat, total]} frustumCulled={false} />
     </group>
   )
 })
@@ -102,7 +103,6 @@ export const Clouds = forwardRef(function Clouds({ count = 26, area = [60, 12], 
 // Sol + piste (visible pendant l'atterrissage).
 export const Airport = forwardRef(function Airport({ speed }, ref) {
   const stripes = useRef()
-  const lights = useMemo(() => Array.from({ length: 40 }, (_, i) => i), [])
   useFrame((_, dt) => {
     if (!stripes.current) return
     stripes.current.position.z += speed.current * Math.min(dt, 0.05)
@@ -119,20 +119,14 @@ export const Airport = forwardRef(function Airport({ speed }, ref) {
         <meshStandardMaterial color="#2b2f36" roughness={0.9} />
       </mesh>
       <group ref={stripes}>
-        {Array.from({ length: 30 }, (_, i) => (
-          <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 10 - i * 8]}>
-            <planeGeometry args={[0.18, 3]} />
-            <meshBasicMaterial color="#f8fafc" />
-          </mesh>
-        ))}
-        {lights.map((i) =>
-          [-1, 1].map((s) => (
-            <mesh key={i + '' + s} position={[3.2 * s, 0.08, 10 - i * 4]}>
-              <sphereGeometry args={[0.07, 6, 6]} />
-              <meshBasicMaterial color={i % 2 ? [3, 2.4, 1] : [0.6, 2, 4]} toneMapped={false} />
-            </mesh>
-          )),
-        )}
+        <Instances count={30} at={(i) => [0, 0.02, 10 - i * 8]} rot={[-Math.PI / 2, 0, 0]}>
+          <planeGeometry args={[0.18, 3]} />
+          <meshBasicMaterial color="#f8fafc" />
+        </Instances>
+        <Instances count={80} at={(i) => [3.2 * (i % 2 ? 1 : -1), 0.08, 10 - (i >> 1) * 4]}>
+          <sphereGeometry args={[0.07, 6, 6]} />
+          <meshBasicMaterial color={[3, 2.4, 1]} toneMapped={false} />
+        </Instances>
       </group>
       {/* Terminal stylisé au loin */}
       <mesh position={[-22, 3, -90]}>
@@ -150,3 +144,4 @@ export const Airport = forwardRef(function Airport({ speed }, ref) {
     </group>
   )
 })
+

@@ -1,11 +1,31 @@
-import { useEffect, useRef, useState } from 'react'
-import FlightScene from '../three/FlightScene.jsx'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
+import { sceneFor } from '../data/lessons.js'
 import Question, { isCorrect, correctText } from './Question.jsx'
 import Result from './Result.jsx'
 import { sfx } from '../lib/audio.js'
 import { destinationFor } from '../lib/store.js'
 
 const LIVES = 3
+// Le moteur 3D est chargé à la demande (bundle séparé).
+const SceneHost = lazy(() => import('../three/SceneHost.jsx'))
+
+// Textes de feedback et bannière de fin propres à chaque scène métier
+const SCENE_TEXT = {
+  flight: { ok: ['Roger, bien reçu ! ✅', 'Cap maintenu, commandant !', 'Check ! Tout est vert.'], ko: ['MAYDAY MAYDAY !', 'Moteur en feu !', 'Perte de contrôle !'] },
+  forces: { ok: ['Forces équilibrées !', 'Portance parfaite !', 'Newton approuve.'], ko: ['Décrochage ! (stall)', 'Portance perdue !', 'Vrille !'] },
+  terminal: { ok: ['Bagage enregistré ✔', 'Passager ravi !', 'Carte d\'embarquement imprimée !'], ko: ['Valise éventrée !', 'Alarme au comptoir !', 'Le passager est perdu…'] },
+  security: { ok: ['Bagage contrôlé ✔', 'Passage autorisé !', 'Filtrage OK !'], ko: ['Alarme sûreté !', 'Bagage à fouiller !', 'Contrôle bloqué !'] },
+  ramp: { ok: ['Placement parfait !', 'Bagage en soute ✔', 'Bien reçu, la piste !'], ko: ['Chariot renversé !', 'FOD sur le tarmac !', 'Cônes percutés !'] },
+  cabin: { ok: ['Service impeccable !', 'Passagers ravis !', 'Bravo, l\'équipage !'], ko: ['Turbulences sévères !', 'Masques à oxygène !', 'Coffre ouvert !'] },
+}
+const FINISH_BANNER = {
+  flight: (d) => `Approche finale sur ${d}…`,
+  forces: (d) => `Approche finale sur ${d}…`,
+  terminal: (d) => `Embarquement immédiat · vol pour ${d}`,
+  security: (d) => `Embarquement immédiat · vol pour ${d}`,
+  ramp: () => 'Repoussage autorisé · bon vol !',
+  cabin: (d) => `Bienvenue à ${d} !`,
+}
 
 export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
   const total = unit.questions.length
@@ -24,13 +44,17 @@ export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
   const dest = destinationFor(unit.id)
 
   const q = unit.questions[queue[0]]
-  const fire = (type) => setEvent({ type, id: ++evId.current })
+  const lastScene = useRef(sceneFor(unit, q))
+  if (q) lastScene.current = sceneFor(unit, q)
+  // scène affichée : celle de la question, puis celle de la mission pour le final
+  const scene = status === 'landing' || status === 'result' ? sceneFor(unit) : lastScene.current
+  const fire = (type, sc = scene) => setEvent({ type, scene: sc, id: ++evId.current })
 
   const check = () => {
     if (value == null || status !== 'answering') return
     const ok = isCorrect(q, value)
     setLastOk(ok)
-    setLine(pick(ok ? OK_LINES : KO_LINES))
+    setLine(pick(ok ? SCENE_TEXT[scene].ok : SCENE_TEXT[scene].ko))
     setStatus('feedback')
     if (ok) {
       sfx.correct()
@@ -61,7 +85,7 @@ export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
     if (newQueue.length === 0) {
       setQueue(newQueue)
       setStatus('landing')
-      fire('land')
+      fire('land', sceneFor(unit))
       setTimeout(() => {
         sfx.win()
         const sum = onComplete({
@@ -97,7 +121,18 @@ export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
 
   return (
     <div className="lesson">
-      <FlightScene className="scene" event={event} accent={unit.trackColor} />
+      <Suspense fallback={<div className="scene scene-fallback" />}>
+        <SceneHost className="scene" scene={scene} event={event} accent={unit.trackColor} dest={dest} />
+      </Suspense>
+      <div className="scene-wipe" key={'w' + scene} />
+      {scene === 'forces' && (
+        <div className="forces-legend">
+          <span style={{ color: '#4ade80' }}>↑ Portance · Lift</span>
+          <span style={{ color: '#fb923c' }}>↓ Poids · Weight</span>
+          <span style={{ color: '#60a5fa' }}>→ Poussée · Thrust</span>
+          <span style={{ color: '#f87171' }}>← Traînée · Drag</span>
+        </div>
+      )}
       {crashing && <div className="mayday" key={"m" + event?.id} />}
 
       <header className="lesson-top">
@@ -168,7 +203,7 @@ export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
         </footer>
       )}
 
-      {status === 'landing' && <div className="banner">🛬 Approche finale sur {dest}…</div>}
+      {status === 'landing' && <div className="banner">{FINISH_BANNER[sceneFor(unit)](dest)}</div>}
 
       {status === 'result' && summary && (
         <Result unit={unit} dest={dest} stats={stats} summary={summary} onExit={onExit} onNext={onNext} />
@@ -195,6 +230,4 @@ export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
   )
 }
 
-const OK_LINES = ['Roger, bien reçu ! ✅', 'Parfait, cap maintenu ! 🛫', 'Excellent, commandant ! ⭐', 'Check ! Tout est vert. 🟢']
-const KO_LINES = ['MAYDAY MAYDAY ! 💥', 'Moteur en feu ! 🔥', 'Perte de contrôle ! 🌀']
 const pick = (a) => a[Math.floor(Math.random() * a.length)]

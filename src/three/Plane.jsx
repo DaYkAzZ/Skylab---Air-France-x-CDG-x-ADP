@@ -1,6 +1,7 @@
 import { forwardRef, useMemo, useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
+import { Instances } from './common/Instances.jsx'
 
 // Avion de ligne stylisé (low-poly), construit à partir de primitives.
 // Le nez pointe vers -Z. Les refs `engines` et `gear` permettent à la scène
@@ -66,14 +67,11 @@ const Plane = forwardRef(function Plane({ accent = '#0ea5e9', accent2 = '#f97316
       <mesh material={accentMat} rotation={[Math.PI / 2, 0, 0]} position={[0, -0.05, 0.1]} scale={[1.015, 1, 1.015]}>
         <cylinderGeometry args={[0.34, 0.34, 3.2, 24, 1, true, Math.PI * 0.55, Math.PI * 0.9]} />
       </mesh>
-      {/* Hublots */}
-      {[-1, 1].map((s) =>
-        Array.from({ length: 14 }).map((_, i) => (
-          <mesh key={s + '-' + i} material={glass} position={[0.335 * s, 0.08, -1.25 + i * 0.19]}>
-            <boxGeometry args={[0.02, 0.07, 0.08]} />
-          </mesh>
-        )),
-      )}
+      {/* Hublots (instanciés : 1 draw call) */}
+      <Instances count={28} at={(i) => [0.335 * (i % 2 ? 1 : -1), 0.08, -1.25 + (i >> 1) * 0.19]}>
+        <boxGeometry args={[0.02, 0.07, 0.08]} />
+        <meshStandardMaterial color="#1e293b" roughness={0.05} metalness={0.9} />
+      </Instances>
       {/* Cockpit */}
       <mesh material={glass} position={[0, 0.14, -1.95]} rotation={[-0.5, 0, 0]}>
         <boxGeometry args={[0.42, 0.12, 0.25]} />

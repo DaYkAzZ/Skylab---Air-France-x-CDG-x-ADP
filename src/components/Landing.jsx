@@ -1,4 +1,6 @@
-import FlightScene from '../three/FlightScene.jsx'
+import { lazy, Suspense } from 'react'
+
+const SceneHost = lazy(() => import('../three/SceneHost.jsx'))
 
 const JOBS = [
   { icon: '🧳', title: 'Agent·e d\'escale', text: 'Enregistrement, embarquement, accueil des passagers du monde entier.' },
@@ -13,7 +15,9 @@ export default function Landing({ onSignup, onDemo, hasAccount, onDashboard }) {
   return (
     <div className="landing">
       <section className="hero">
-        <FlightScene className="hero-scene" mode="hero" />
+        <Suspense fallback={<div className="hero-scene scene-fallback" />}>
+          <SceneHost className="hero-scene" mode="hero" scene="flight" />
+        </Suspense>
         <div className="hero-overlay" />
         <nav className="hero-nav">
           <div className="logo">

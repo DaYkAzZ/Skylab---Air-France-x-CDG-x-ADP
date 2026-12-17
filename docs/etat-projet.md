@@ -9,7 +9,7 @@ tags: [etat, skylab]
 > [!IMPORTANT]
 > Mettre à jour cette note (et ajouter une entrée au [journal](journal/INDEX.md)) à chaque session qui modifie le projet.
 
-**Version :** prototype v0.1 (premier jet) · **Dernière mise à jour :** 2026-12-17
+**Version :** prototype v0.2 · **Dernière mise à jour :** 2026-12-17
 
 ## Ce qui fonctionne
 
@@ -17,7 +17,8 @@ tags: [etat, skylab]
 - Inscription en 3 étapes avec validation ([Inscription](inscription.md)).
 - Hangar (dashboard) : parcours **Anglais** (5 missions) et **Physique du vol** (3 missions), chemin façon Duolingo, grades, XP, objectif quotidien, badges, statut de candidature.
 - Missions : 48 questions (QCM, écoute TTS, phrase à reconstruire), 3 vies, file de rattrapage des erreurs, raccourci Entrée.
-- Animations de quiz : voir [Scènes & animations](scenes-animations.md).
+- **Scènes métiers 3D par question** (terminal, sûreté, piste, cabine, vol, forces) : voir [Scènes & animations](scenes-animations.md).
+- 3D optimisée : chargement différé, instanciation, qualité adaptative, overlay `?perf`.
 - Écran de résultat : étoiles, XP, précision, combo, promotion, badges.
 - Responsive desktop + mobile (vérifié en 375×812).
 
@@ -27,7 +28,8 @@ tags: [etat, skylab]
 - Pas d'auth, pas d'espace coordinateur / admin, pas d'export des inscrits.
 - La voix d'écoute dépend des voix installées sur l'appareil.
 - Le mode démo (sans inscription) crédite quand même l'XP.
-- Bundle JS ~1,3 Mo (Three.js) — voir [Scènes & animations](scenes-animations.md).
+- DA encore générique : refonte en cours avec l'agent Directeur Artistique (mix Air France / Paris-CDG / Groupe ADP, logos partenaires) — voir [Roadmap](roadmap.md).
+- Logos officiels non intégrés : fichiers à fournir par les partenaires ou à télécharger avec accord.
 
 ## Prochaines étapes
 

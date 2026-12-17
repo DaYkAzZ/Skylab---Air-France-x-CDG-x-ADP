@@ -21,6 +21,7 @@ tags: [etat, skylab]
 - **Scènes métiers 3D par question** (terminal, sûreté, piste, cabine, vol, forces) : voir [Scènes & animations](scenes-animations.md).
 - 3D optimisée : chargement différé, instanciation, qualité adaptative, overlay `?perf`.
 - Écran de résultat : étoiles, XP, précision, combo, promotion, badges.
+- **Outil de retour** (`src/components/Feedback.jsx`) : onglet jaune « Retour » en haut à droite sur toutes les pages. On clique dessus, on clique un élément, on écrit le retour, « Copier » met dans le presse-papier un texte prêt à coller dans une session Claude (page, taille d'écran, chemin CSS de l'élément, son texte, point cliqué, retour). Échap annule.
 - Responsive desktop + mobile (vérifié en 375×812).
 
 ## Limites connues
@@ -29,7 +30,7 @@ tags: [etat, skylab]
 - Pas d'auth, pas d'espace coordinateur / admin, pas d'export des inscrits.
 - La voix d'écoute dépend des voix installées sur l'appareil.
 - Le mode démo (sans inscription) crédite quand même l'XP.
-- **Logos partenaires** : emplacements prêts (`public/brand/air-france.svg|png`, `groupe-adp.svg|png`, `paris-aeroport.svg|png`). Tant qu'un fichier manque, le nom s'affiche en texte. **Intégrés :** `air-france.png` (bande partenaires + fuselage), `groupe-adp.png` (bande partenaires, affiché plus grand car vertical). **Manque :** Paris Aéroport. Le logo Air France apparaît aussi sur le fuselage de l'avion « partner ».
+- **Logos partenaires** : emplacements prêts (`public/brand/air-france.svg|png`, `groupe-adp.svg|png`, `paris-aeroport.svg|png`). Tant qu'un fichier manque, le nom s'affiche en texte. **Intégrés :** `air-france.png` (bande partenaires + fuselage), `groupe-adp.png` et `paris-aeroport.png` (bande partenaires, affichés plus grands car verticaux). Le logo Air France apparaît aussi sur le fuselage de l'avion « partner ».
 - **Livrée et crash** : l'avion du quiz (qui peut s'écraser) porte une livrée neutre SkyLab ; la livrée Air France (bandes de dérive + logo) est réservée au hero, à la piste et au terminal. À valider avec Air France (option a de la DA §8).
 
 ## Prochaines étapes

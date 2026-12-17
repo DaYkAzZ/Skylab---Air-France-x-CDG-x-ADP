@@ -83,6 +83,7 @@ p { margin: 0; }
 .partners-strip { display: flex; align-items: center; justify-content: center; gap: var(--sp-6); flex-wrap: wrap; padding: var(--sp-5) 5vw; background: var(--white); border-bottom: var(--hairline); }
 .partners-logos { display: flex; align-items: center; gap: var(--sp-7); flex-wrap: wrap; }
 .partner img { height: var(--logo-h); width: auto; display: block; }
+.partner-paris-aeroport img,
 .partner-groupe-adp img { height: calc(var(--logo-h) * 2.8); } /* logo vertical : emblème + texte */
 .partner:not(.has-logo) img { display: none; }
 .partner.has-logo .partner-name { display: none; }
@@ -328,3 +329,17 @@ p { margin: 0; }
   .pass-stub { width: auto; flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: var(--sp-2); border-left: 0; border-top: 2px dashed #c9ccd3; }
   .pass-stub::before, .pass-stub::after, .barcode { display: none; }
 }
+
+/* ---------- Outil de retour (bouton « Retour ») ---------- */
+.fb-tab { position: fixed; top: 92px; right: 0; z-index: 60; display: inline-flex; align-items: center; gap: 6px; padding: 10px 12px 10px 10px; border-radius: var(--r-2) 0 0 var(--r-2); background: var(--sign-yellow); color: var(--sign-black); font-weight: var(--fw-semibold); font-size: var(--fs-xs); letter-spacing: var(--tracking-caps); text-transform: uppercase; box-shadow: var(--shadow-2); }
+.fb-tab:hover { padding-right: 16px; }
+.fb-hint { position: fixed; top: 92px; right: 12px; z-index: 61; display: flex; align-items: center; gap: var(--sp-3); padding: 8px 8px 8px 14px; border-radius: var(--r-2); background: var(--sign-black); color: var(--sign-yellow); font-weight: var(--fw-semibold); font-size: var(--fs-sm); box-shadow: var(--shadow-3); }
+.fb-hint .btn-outline { color: #f2f3f7; border-color: rgba(255, 255, 255, 0.3); }
+.fb-box { position: fixed; z-index: 59; pointer-events: none; outline: 2px solid var(--sign-yellow); outline-offset: 1px; background: rgba(255, 199, 44, 0.12); transition: all 80ms linear; }
+.fb-picking, .fb-picking * { cursor: crosshair !important; }
+.fb-panel { position: fixed; top: 92px; right: 12px; z-index: 61; width: min(380px, calc(100vw - 24px)); display: grid; gap: var(--sp-2); background: var(--white); color: var(--navy-900); border-top: 3px solid var(--sign-yellow); box-shadow: var(--shadow-3); --ink-3: #6b7391; --line: #d9dbe3; --surface-2: #eeece6; --ink: var(--navy-900); }
+.fb-path { font: 11px/1.4 var(--font-mono); color: #6b7391; word-break: break-all; }
+.fb-text { font-size: var(--fs-sm); color: var(--navy-900); max-height: 4.5em; overflow: hidden; }
+.fb-panel textarea { width: 100%; padding: 10px 12px; border-radius: var(--r-2); border: 1px solid #d9dbe3; font: inherit; color: var(--navy-900); resize: vertical; outline: none; }
+.fb-panel textarea:focus { border-color: var(--navy-900); }
+.fb-panel .row.end { margin-top: 0; }

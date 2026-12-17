@@ -5,6 +5,7 @@ import Dashboard from './components/Dashboard.jsx'
 import Lesson from './components/Lesson.jsx'
 import { useProgress } from './lib/store.js'
 import { findUnit, TRACKS } from './data/lessons.js'
+import Feedback from './components/Feedback.jsx'
 
 export default function App() {
   const { state, saveProfile, completeUnit } = useProgress()
@@ -65,6 +66,7 @@ export default function App() {
         />
       )}
       {toast && <div className="toast">{toast}</div>}
+      <Feedback view={view} />
     </>
   )
 }

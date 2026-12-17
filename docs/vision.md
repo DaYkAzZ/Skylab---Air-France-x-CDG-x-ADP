@@ -12,7 +12,7 @@ tags: [vision, skylab]
 - **Métiers visés :** agent d'escale, agent de piste, agent de sûreté, PNC, pilote, contrôleur aérien, maintenance.
 - **Trois fonctions :**
   1. e-learning **gamifié** d'anglais opérationnel (« Duolingo version aéroport/avion ») ;
-  2. cours de **physique** (physique du vol) ;
+  2. cours **en présentiel** à Paris-CDG (« en physique » = sur place, pas des cours de physique) : la plateforme les présente et y mène, elle ne les remplace pas ;
   3. plateforme d'**adhésion / inscription** au programme.
 - **Ton :** fun, très visuel, animations scénarisées (bonne réponse = réussite spectaculaire, erreur = incident spectaculaire mais bienveillant).
 - **Marque :** logos officiels déposés dans `public/brand/` (fichiers fournis par l'équipe), affichés dans la bande « En partenariat avec » ; règles d'usage dans [Direction artistique](direction-artistique.md).

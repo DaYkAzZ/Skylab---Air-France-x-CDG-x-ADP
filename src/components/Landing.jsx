@@ -17,6 +17,7 @@ const STEPS = [
   ['01', 'CHECK-IN', 'Inscris-toi', 'Ton métier visé, ton niveau d\'anglais : ta candidature rejoint le programme.'],
   ['02', 'BOARDING', 'Pilote tes missions', 'Des vols de 6 questions : QCM, messages radio à écouter, phrases à reconstruire.'],
   ['03', 'TAKE-OFF', 'Monte en grade', 'Gagne de l\'XP et tes galons, de Passager à Commandant de bord.'],
+  ['04', 'ON SITE', 'Rejoins les cours à CDG', 'Le programme se poursuit en présentiel, sur place à l\'aéroport Paris-Charles de Gaulle.'],
 ]
 
 export default function Landing({ onSignup, onDemo, hasAccount, onDashboard }) {
@@ -50,8 +51,8 @@ export default function Landing({ onSignup, onDemo, hasAccount, onDashboard }) {
             prêt au décollage.
           </h1>
           <p>
-            Le lab d'e-learning des jeunes qui visent l'aéroport et l'aviation : anglais opérationnel, physique du vol,
-            missions en 3D dans les vrais lieux du métier, du comptoir d'enregistrement à la cabine.
+            Le lab d'anglais des jeunes qui visent l'aéroport et l'aviation : des missions en ligne dans les vrais lieux du
+            métier, du comptoir d'enregistrement à la cabine, et des cours en présentiel à Paris-CDG.
           </p>
           <div className="row">
             <button className="btn btn-primary big" onClick={onSignup}>
@@ -76,7 +77,7 @@ export default function Landing({ onSignup, onDemo, hasAccount, onDashboard }) {
       <section className="section">
         <header className="section-head">
           <span className="caps-label">How it works / Comment ça marche</span>
-          <h2>Trois étapes jusqu'à la porte</h2>
+          <h2>Quatre étapes jusqu'à la porte</h2>
         </header>
         <div className="steps">
           {STEPS.map(([n, code, title, text]) => (

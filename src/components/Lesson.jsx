@@ -126,14 +126,6 @@ export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
         <SceneHost className="scene" scene={scene} event={event} accent={unit.trackColor} dest={dest} />
       </Suspense>
       <div className="scene-wipe" key={'w' + scene} />
-      {scene === 'forces' && (
-        <div className="forces-legend">
-          <span style={{ color: '#4ade80' }}>↑ Portance · Lift</span>
-          <span style={{ color: '#fb923c' }}>↓ Poids · Weight</span>
-          <span style={{ color: '#60a5fa' }}>→ Poussée · Thrust</span>
-          <span style={{ color: '#f87171' }}>← Traînée · Drag</span>
-        </div>
-      )}
       {crashing && <div className="mayday" key={"m" + event?.id} />}
 
       <header className="lesson-top">

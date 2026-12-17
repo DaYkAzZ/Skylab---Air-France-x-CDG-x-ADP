@@ -13,7 +13,9 @@ Source unique : `src/data/lessons.js` (`TRACKS` → `units` → `questions`). Un
 | Parcours | Missions (id) |
 |---|---|
 | Anglais aéroportuaire | `en-checkin` Check-in & terminal · `en-nato` Alphabet OTAN & chiffres · `en-ramp` Piste & sûreté · `en-atc` Phraséologie ATC · `en-cabin` Cabine & annonces |
-| Physique du vol | `ph-forces` Les 4 forces · `ph-wing` Portance & aile · `ph-atmo` Atmosphère & unités |
+
+> [!NOTE]
+> Pas de parcours de physique : le parcours « Physique du vol » des v0.1–v0.3 venait d'un malentendu (« cours en physique » = cours en présentiel à CDG). Il a été retiré le 2026-12-17.
 
 ## Types de questions
 

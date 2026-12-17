@@ -41,6 +41,7 @@ export default function Dashboard({ state, onStart, onHome, onSignup }) {
           <h1 className="hello">{name ? `Bonjour ${name}.` : 'Bienvenue à bord.'}</h1>
           <p className="muted">Chaque mission est un vol au départ de Paris-CDG. Choisis ta porte.</p>
 
+          {TRACKS.length > 1 && (
           <div className="tabs" role="tablist">
             {TRACKS.map((t) => {
               const done = t.units.filter((u) => state.units[u.id]).length
@@ -57,6 +58,7 @@ export default function Dashboard({ state, onStart, onHome, onSignup }) {
               )
             })}
           </div>
+          )}
 
           <div className="departures" data-theme="night">
             <div className="dep-head">
@@ -67,7 +69,7 @@ export default function Dashboard({ state, onStart, onHome, onSignup }) {
             </div>
             <div className="dep-cols caps-label">
               <span className="dep-flight">Vol</span>
-              <span className="dep-dest">Destination</span>
+              <span className="dep-dest" title="Destination">Dest.</span>
               <span>Mission</span>
               <span className="dep-gate">Porte</span>
               <span>Statut</span>
@@ -140,6 +142,18 @@ export default function Dashboard({ state, onStart, onHome, onSignup }) {
                 )
               })}
             </div>
+          </div>
+
+          <div className="card onsite-card">
+            <span className="caps-label">En présentiel · On site</span>
+            <div className="onsite-head">
+              <Pictogram name="apartment" tile tone="yellow" />
+              <b>Cours à Paris-CDG</b>
+            </div>
+            <small className="muted">
+              Le programme comprend des cours sur place, à l'aéroport Paris-Charles de Gaulle. Les dates te sont communiquées une
+              fois ta candidature validée.
+            </small>
           </div>
 
           <div className="card status-card">

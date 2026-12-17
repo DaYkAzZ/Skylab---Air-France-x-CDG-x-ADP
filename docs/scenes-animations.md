@@ -26,7 +26,7 @@ Depuis v0.2 : **une scène métier par question**, pas seulement l'avion. Choix 
 | `ramp` | agent·e de piste, placeur, bagagiste | placeur qui fait signe, bagage qui monte en soute | variante A chariots renversés / B cônes percutés | pushback de l'avion par le tracteur, salut du placeur |
 | `cabin` | PNC | service au chariot, passagers ravis | turbulences, masques à oxygène, coffre ouvert | atterrissage vu de la cabine, applaudissements |
 | `flight` | pilote / ATC | tonneau, boost, étincelles | moteur en feu, vrille, explosion, avion de remplacement | traversée des nuages, atterrissage |
-| `forces` | physique du vol | flèches portance/poussée qui grandissent | **décrochage** (portance → 0) puis vrille | atterrissage |
+| `forces` | *(inutilisée depuis le retrait du parcours physique)* | flèches portance/poussée qui grandissent | **décrochage** (portance → 0) puis vrille | atterrissage |
 
 Mapping : `scene` par mission dans `lessons.js`, surchargé par question (ex. questions de sûreté → `security`, immatriculation → `ramp`, vol retardé → `terminal`). Fonction `sceneFor(unit, q)`.
 

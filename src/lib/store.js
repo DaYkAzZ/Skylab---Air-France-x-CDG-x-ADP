@@ -21,7 +21,6 @@ export const BADGES = [
   { id: 'combo5', title: 'Pilote automatique', icon: 'local_fire_department', desc: 'Combo de 5 bonnes réponses' },
   { id: 'phoenix', title: 'Phénix', icon: 'restart_alt', desc: 'Finir une mission après 2 crashs' },
   { id: 'english', title: 'Fluent in Aviation', icon: 'translate', desc: 'Terminer tout le parcours anglais' },
-  { id: 'physics', title: 'Newton des airs', icon: 'science', desc: 'Terminer tout le parcours physique' },
   { id: 'streak3', title: 'Long-courrier', icon: 'calendar_month', desc: '3 jours d\'affilée' },
 ]
 

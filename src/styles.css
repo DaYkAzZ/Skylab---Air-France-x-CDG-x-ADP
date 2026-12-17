@@ -83,7 +83,7 @@ p { margin: 0; }
 .partners-strip { display: flex; align-items: center; justify-content: center; gap: var(--sp-6); flex-wrap: wrap; padding: var(--sp-5) 5vw; background: var(--white); border-bottom: var(--hairline); }
 .partners-logos { display: flex; align-items: center; gap: var(--sp-7); flex-wrap: wrap; }
 .partner img { height: var(--logo-h); width: auto; display: block; }
-.partner-groupe-adp img { height: calc(var(--logo-h) * 2); } /* logo vertical : emblème + texte */
+.partner-groupe-adp img { height: calc(var(--logo-h) * 2.8); } /* logo vertical : emblème + texte */
 .partner:not(.has-logo) img { display: none; }
 .partner.has-logo .partner-name { display: none; }
 .partner-name { font-family: var(--font-text); font-weight: var(--fw-bold); font-size: var(--fs-lg); color: var(--navy-900); }

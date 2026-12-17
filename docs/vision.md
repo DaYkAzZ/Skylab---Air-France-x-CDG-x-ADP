@@ -1,0 +1,20 @@
+---
+title: Vision & contexte
+date: 2026-12-17
+tags: [vision, skylab]
+---
+
+# Vision & contexte
+
+**SkyLab English** est un « Lab d'anglais » construit avec **Groupe ADP**, **l'aéroport Paris-CDG** et **Air France**.
+
+- **Public :** jeunes (lycéens, étudiants, demandeurs d'emploi, reconversion) voulant intégrer les métiers aéroportuaires et de l'aviation.
+- **Métiers visés :** agent d'escale, agent de piste, agent de sûreté, PNC, pilote, contrôleur aérien, maintenance.
+- **Trois fonctions :**
+  1. e-learning **gamifié** d'anglais opérationnel (« Duolingo version aéroport/avion ») ;
+  2. cours de **physique** (physique du vol) ;
+  3. plateforme d'**adhésion / inscription** au programme.
+- **Ton :** fun, très visuel, animations scénarisées (bonne réponse = réussite spectaculaire, erreur = incident spectaculaire mais bienveillant).
+- **Marque :** les partenaires sont cités en texte uniquement, aucun logo officiel intégré tant que la charte n'est pas fournie.
+
+Related: [État du projet](etat-projet.md), [Contenu pédagogique](contenu-pedagogique.md)

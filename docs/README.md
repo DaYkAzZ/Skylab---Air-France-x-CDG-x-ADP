@@ -1,0 +1,29 @@
+---
+title: SkyLab English — vault du projet
+date: 2026-12-17
+tags: [index, skylab]
+---
+
+# SkyLab English — vault du projet
+
+Point d'entrée unique. **Toute nouvelle session (humaine ou IA) commence ici**, puis lit [État du projet](etat-projet.md).
+
+## Notes
+
+- [État du projet](etat-projet.md): ce qui marche, ce qui manque, prochaines étapes — à lire en premier
+- [Vision & contexte](vision.md): partenaires, public, objectifs du Lab
+- [Architecture technique](architecture.md): stack, arborescence, flux de données, commandes
+- [Scènes & animations](scenes-animations.md): mise en scène des quiz (vol, crash, métiers), perfs
+- [Contenu pédagogique](contenu-pedagogique.md): parcours, missions, types de questions, comment en ajouter
+- [Gamification](gamification.md): XP, grades, badges, vies, étoiles, série
+- [Inscription au programme](inscription.md): formulaire, données collectées, RGPD
+- [Workflow git & agent de commit](workflow-git.md): dépôt GitHub, conventions, agent Haiku
+- [Roadmap](roadmap.md): itérations prévues
+
+## Décisions
+
+- [INDEX des décisions](decisions/INDEX.md): pourquoi la stack et les choix de rendu sont ce qu'ils sont
+
+## Journal
+
+- [INDEX du journal](journal/INDEX.md): ce qui a été fait à chaque session

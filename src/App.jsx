@@ -4,13 +4,19 @@ import Signup from './components/Signup.jsx'
 import Dashboard from './components/Dashboard.jsx'
 import Lesson from './components/Lesson.jsx'
 import { useProgress } from './lib/store.js'
-import { findUnit, TRACKS } from './data/lessons.js'
+import { findUnit, TRACKS, trackForJobs } from './data/lessons.js'
 import Feedback from './components/Feedback.jsx'
+
+// Lien direct vers une mission : /?unit=en-checkin (utilisé par la page de comparaison 2.5D / 3D).
+// ?embed masque l'outil de retour quand l'app est affichée dans un cadre.
+const params = new URLSearchParams(location.search)
+const deepUnit = findUnit(params.get('unit'))?.id ?? null
+const embedded = params.has('embed')
 
 export default function App() {
   const { state, saveProfile, completeUnit } = useProgress()
-  const [view, setView] = useState(state.profile ? 'dashboard' : 'landing')
-  const [unitId, setUnitId] = useState(null)
+  const [view, setView] = useState(deepUnit ? 'lesson' : state.profile ? 'dashboard' : 'landing')
+  const [unitId, setUnitId] = useState(deepUnit)
   const [runKey, setRunKey] = useState(0)
   const [toast, setToast] = useState(null)
 
@@ -38,7 +44,7 @@ export default function App() {
         <Landing
           hasAccount={!!state.profile}
           onSignup={() => setView('signup')}
-          onDemo={() => start('en-checkin')}
+          onDemo={() => start('ps-welcome')}
           onDashboard={() => setView('dashboard')}
         />
       )}
@@ -48,7 +54,8 @@ export default function App() {
           onDone={(profile) => {
             saveProfile(profile)
             setView('dashboard')
-            showToast(`Candidature envoyée, ${profile.firstName}. Première mission : Check-in & terminal.`)
+            const first = TRACKS.find((t) => t.id === trackForJobs(profile.jobs)).units[0]
+            showToast(`Candidature envoyée, ${profile.firstName}. Ta première mission t'attend : ${first.title}.`)
           }}
         />
       )}
@@ -66,7 +73,7 @@ export default function App() {
         />
       )}
       {toast && <div className="toast">{toast}</div>}
-      <Feedback view={view} />
+      {!embedded && <Feedback view={view} />}
     </>
   )
 }

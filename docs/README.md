@@ -14,8 +14,9 @@ Point d'entrée unique. **Toute nouvelle session (humaine ou IA) commence ici**,
 - [Vision & contexte](vision.md): partenaires, public, objectifs du Lab
 - [Architecture technique](architecture.md): stack, arborescence, flux de données, commandes
 - [Direction artistique](direction-artistique.md): DA « Livrée & Signalétique », palette, typo, composants, logos, livrée 3D
-- [Scènes & animations](scenes-animations.md): mise en scène des quiz (vol, crash, métiers), perfs
-- [Contenu pédagogique](contenu-pedagogique.md): parcours, missions, types de questions, comment en ajouter
+- [Scènes & animations](scenes-animations.md): scènes métier 2.5D, personnages articulés, cadrage
+- [Parcours apprenant](parcours-apprenant.md): personas, besoins des étudiants, principes de contenu (approche centrée utilisateur)
+- [Contenu pédagogique](contenu-pedagogique.md): parcours métier, niveaux, missions, types de questions, comment en ajouter
 - [Gamification](gamification.md): XP, grades, badges, vies, étoiles, série
 - [Inscription au programme](inscription.md): formulaire, données collectées, RGPD
 - [Workflow git & agent de commit](workflow-git.md): dépôt GitHub, conventions, agent Haiku

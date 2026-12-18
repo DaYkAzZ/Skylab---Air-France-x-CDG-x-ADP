@@ -1,31 +1,28 @@
-import { lazy, Suspense, useEffect, useRef, useState } from 'react'
-import { sceneFor } from '../data/lessons.js'
+import { useEffect, useRef, useState } from 'react'
+import { LEVELS, sceneFor } from '../data/lessons.js'
 import Question, { isCorrect, correctText } from './Question.jsx'
 import Result from './Result.jsx'
 import { Pictogram } from './ui.jsx'
 import { sfx } from '../lib/audio.js'
 import { destinationFor } from '../lib/store.js'
+import Scene2D from './Scene2D.jsx'
 
 const LIVES = 3
-// Le moteur 3D est chargé à la demande (bundle séparé).
-const SceneHost = lazy(() => import('../three/SceneHost.jsx'))
 
-// Textes de feedback et bannière de fin propres à chaque scène métier
+// Feedback in English (immersion), per job scene
 const SCENE_TEXT = {
-  flight: { ok: ['Roger, bien reçu !', 'Cap maintenu, commandant !', 'Check ! Tout est vert.'], ko: ['MAYDAY MAYDAY !', 'Moteur en feu !', 'Perte de contrôle !'] },
-  forces: { ok: ['Forces équilibrées !', 'Portance parfaite !', 'Newton approuve.'], ko: ['Décrochage ! (stall)', 'Portance perdue !', 'Vrille !'] },
-  terminal: { ok: ['Bagage enregistré.', 'Passager ravi !', 'Carte d\'embarquement imprimée !'], ko: ['Valise éventrée !', 'Alarme au comptoir !', 'Le passager est perdu…'] },
-  security: { ok: ['Bagage contrôlé.', 'Passage autorisé !', 'Filtrage OK !'], ko: ['Alarme sûreté !', 'Bagage à fouiller !', 'Contrôle bloqué !'] },
-  ramp: { ok: ['Placement parfait !', 'Bagage en soute.', 'Bien reçu, la piste !'], ko: ['Chariot renversé !', 'FOD sur le tarmac !', 'Cônes percutés !'] },
-  cabin: { ok: ['Service impeccable !', 'Passagers ravis !', 'Bravo, l\'équipage !'], ko: ['Turbulences sévères !', 'Masques à oxygène !', 'Coffre ouvert !'] },
+  flight: { ok: ['Roger, well copied!', 'Readback correct.', 'Check! All green.'], ko: ['MAYDAY MAYDAY!', 'Engine fire!', 'Loss of control!'] },
+  terminal: { ok: ['Bag checked in.', 'Happy passenger!', 'Boarding pass printed!'], ko: ['The suitcase burst open!', 'Alarm at the counter!', 'The passenger is lost…'] },
+  security: { ok: ['Bag cleared.', 'Passenger cleared!', 'Screening OK!'], ko: ['Security alarm!', 'Bag search needed!', 'Checkpoint blocked!'] },
+  ramp: { ok: ['Perfect loading!', 'Bag in the hold.', 'Ramp copies!'], ko: ['Cart tipped over!', 'FOD on the apron!', 'Cones hit!'] },
+  cabin: { ok: ['Perfect service!', 'Happy passengers!', 'Well done, crew!'], ko: ['Severe turbulence!', 'Oxygen masks down!', 'Overhead bin open!'] },
 }
 const FINISH_BANNER = {
-  flight: (d) => `Approche finale sur ${d}…`,
-  forces: (d) => `Approche finale sur ${d}…`,
-  terminal: (d) => `Embarquement immédiat · vol pour ${d}`,
-  security: (d) => `Embarquement immédiat · vol pour ${d}`,
-  ramp: () => 'Repoussage autorisé · bon vol !',
-  cabin: (d) => `Bienvenue à ${d} !`,
+  flight: (d) => `Final approach into ${d}…`,
+  terminal: (d) => `Now boarding · flight to ${d}`,
+  security: (d) => `Now boarding · flight to ${d}`,
+  ramp: () => 'Pushback approved · have a good flight!',
+  cabin: (d) => `Welcome to ${d}!`,
 }
 
 export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
@@ -122,14 +119,12 @@ export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
 
   return (
     <div className="lesson" data-theme="night">
-      <Suspense fallback={<div className="scene scene-fallback" />}>
-        <SceneHost className="scene" scene={scene} event={event} accent={unit.trackColor} dest={dest} />
-      </Suspense>
+      <Scene2D className="scene" scene={scene} event={event} />
       <div className="scene-wipe" key={'w' + scene} />
       {crashing && <div className="mayday" key={"m" + event?.id} />}
 
       <header className="lesson-top">
-        <button className="icon-btn" onClick={onExit} title="Quitter la mission">
+        <button className="icon-btn" onClick={onExit} title="Leave the mission">
           <Pictogram name="close" />
         </button>
         <div className="route">
@@ -142,7 +137,7 @@ export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
           </div>
           <span className="iata">{dest}</span>
         </div>
-        <div className="lives" title="Avions restants">
+        <div className="lives" title="Lives left">
           {Array.from({ length: LIVES }).map((_, i) => (
             <span key={i} className={i < lives ? 'life' : 'life lost'}>
               <Pictogram name="flight" />
@@ -166,6 +161,7 @@ export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
         <div className="lesson-panel">
           <div className="unit-chip">
             <Pictogram name={unit.icon} /> {unit.title}
+            <span className="level-tag">{LEVELS[unit.level]?.label}</span>
           </div>
           <Question key={queue.length + '-' + queue[0]} q={q} locked={status !== 'answering'} onChange={setValue} />
         </div>
@@ -174,7 +170,7 @@ export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
       {status === 'answering' && (
         <footer className="lesson-foot">
           <button className="btn btn-primary big" disabled={value == null} onClick={check}>
-            Vérifier
+            Check
           </button>
         </footer>
       )}
@@ -185,13 +181,13 @@ export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
             <strong>{line}</strong>
             {!lastOk && (
               <div>
-                Bonne réponse : <b>{correctText(q)}</b>
+                Correct answer: <b>{correctText(q)}</b>
               </div>
             )}
             <div className="explain">{q.explain}</div>
           </div>
           <button className={`btn big ${lastOk ? 'btn-ok' : 'btn-primary'}`} onClick={next}>
-            Continuer
+            Continue
           </button>
         </footer>
       )}
@@ -206,14 +202,14 @@ export default function Lesson({ unit, onExit, onComplete, onNext, onRetry }) {
         <div className="overlay">
           <div className="card result-card fail">
             <Pictogram name="warning" tile tone="red" size={40} />
-            <h2>Mission échouée</h2>
-            <p>Plus aucun avion disponible. Les erreurs font partie de l'entraînement : chaque crash est une leçon !</p>
+            <h2>Mission failed</h2>
+            <p>No lives left. Mistakes are part of the training: every one is a lesson. Questions you missed come back at the end of the mission.</p>
             <div className="row">
               <button className="btn btn-outline" onClick={onExit}>
-                Retour au hangar
+                Back to the hangar
               </button>
               <button className="btn btn-primary" onClick={onRetry}>
-                Réessayer
+                Try again
               </button>
             </div>
           </div>

@@ -49,7 +49,7 @@ export default function Result({ unit, dest, stats, summary, onExit, onNext }) {
               <b>{dest}</b>
             </div>
           </div>
-          <h2>Mission accomplie</h2>
+          <h2>Mission complete</h2>
           <p className="muted">{unit.title}</p>
 
           <div className="stars" aria-label={`${summary.stars} étoiles sur 3`}>
@@ -66,11 +66,11 @@ export default function Result({ unit, dest, stats, summary, onExit, onNext }) {
               <b className="mono">+{xp}</b>
             </div>
             <div>
-              <span className="caps-label">Précision</span>
+              <span className="caps-label">Accuracy</span>
               <b className="mono">{Math.round(summary.accuracy * 100)}%</b>
             </div>
             <div>
-              <span className="caps-label">Combo max</span>
+              <span className="caps-label">Best combo</span>
               <b className="mono">{stats.maxCombo}</b>
             </div>
           </div>
@@ -79,7 +79,7 @@ export default function Result({ unit, dest, stats, summary, onExit, onNext }) {
             <div className="levelup">
               <Stripes count={summary.levelUp.stripes} />
               <div>
-                <span className="caps-label">Promotion · Niveau {summary.levelUp.level}</span>
+                <span className="caps-label">Promotion · Rank {summary.levelUp.level}</span>
                 <b>{summary.levelUp.title}</b>
               </div>
             </div>
@@ -97,18 +97,18 @@ export default function Result({ unit, dest, stats, summary, onExit, onNext }) {
 
           <div className="row">
             <button className="btn btn-outline" onClick={onExit}>
-              Retour au hangar
+              Back to the hangar
             </button>
             {onNext && (
               <button className="btn btn-primary" onClick={onNext}>
-                Mission suivante
+                Next mission
               </button>
             )}
           </div>
         </div>
         <div className="pass-stub">
-          <span className="caps-label">Flight</span>
-          <b className="mono">SKY{unit.track === 'english' ? 1 : 2}0X</b>
+          <span className="caps-label">Level</span>
+          <b className="mono">{unit.level}</b>
           <span className="caps-label">Gate</span>
           <b className="mono">K42</b>
           <span className="caps-label">Seat</span>

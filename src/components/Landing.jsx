@@ -1,7 +1,5 @@
-import { lazy, Suspense } from 'react'
 import { Pictogram, Flap, Partners } from './ui.jsx'
-
-const SceneHost = lazy(() => import('../three/SceneHost.jsx'))
+import Scene2D from './Scene2D.jsx'
 
 const JOBS = [
   { icon: 'luggage', title: 'Agent·e d\'escale', en: 'Ground agent', text: 'Enregistrement, embarquement, accueil des passagers du monde entier.' },
@@ -10,13 +8,13 @@ const JOBS = [
   { icon: 'airline_seat_recline_normal', title: 'PNC', en: 'Cabin crew', text: 'Annonces, sécurité cabine, relation client à bord.' },
   { icon: 'flight', title: 'Pilote', en: 'Pilot', text: 'Phraséologie OACI et niveau 4 d\'anglais aéronautique requis.' },
   { icon: 'cell_tower', title: 'Contrôleur·se aérien', en: 'Air traffic controller', text: 'Clairances, collationnement, gestion du trafic en anglais.' },
-  { icon: 'build', title: 'Maintenance', en: 'Aircraft technician', text: 'Documentation technique et manuels constructeurs en anglais.' },
+  { icon: 'build', title: 'Maintenance', en: 'Aircraft technician', text: 'Documentation technique et manuels constructeurs en anglais. Parcours à venir.' },
 ]
 
 const STEPS = [
   ['01', 'CHECK-IN', 'Inscris-toi', 'Ton métier visé, ton niveau d\'anglais : ta candidature rejoint le programme.'],
-  ['02', 'BOARDING', 'Pilote tes missions', 'Des vols de 6 questions : QCM, messages radio à écouter, phrases à reconstruire.'],
-  ['03', 'TAKE-OFF', 'Monte en grade', 'Gagne de l\'XP et tes galons, de Passager à Commandant de bord.'],
+  ['02', 'BOARDING', 'Entraîne-toi en anglais', '19 missions dans ton futur métier, du niveau A2 au B2 : dialogues avec des passagers, annonces, radio, avec plusieurs accents.'],
+  ['03', 'TAKE-OFF', 'Monte en grade', 'Gagne de l\'XP et tes galons, jusqu\'à la mission « Get the job » : l\'entretien d\'embauche en anglais.'],
   ['04', 'ON SITE', 'Rejoins les cours à CDG', 'Le programme se poursuit en présentiel, sur place à l\'aéroport Paris-Charles de Gaulle.'],
 ]
 
@@ -24,9 +22,7 @@ export default function Landing({ onSignup, onDemo, hasAccount, onDashboard }) {
   return (
     <div className="landing">
       <section className="hero" data-theme="night">
-        <Suspense fallback={<div className="hero-scene scene-fallback" />}>
-          <SceneHost className="hero-scene" mode="hero" scene="flight" />
-        </Suspense>
+        <Scene2D className="hero-scene" scene="flight" livery="partner" />
         <div className="hero-overlay" />
         <nav className="hero-nav">
           <Brand />

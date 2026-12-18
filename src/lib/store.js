@@ -20,7 +20,7 @@ export const BADGES = [
   { id: 'perfect', title: 'Sans turbulence', icon: 'verified', desc: 'Une mission sans aucune erreur' },
   { id: 'combo5', title: 'Pilote automatique', icon: 'local_fire_department', desc: 'Combo de 5 bonnes réponses' },
   { id: 'phoenix', title: 'Phénix', icon: 'restart_alt', desc: 'Finir une mission après 2 crashs' },
-  { id: 'english', title: 'Fluent in Aviation', icon: 'translate', desc: 'Terminer tout le parcours anglais' },
+  { id: 'track', title: 'Fluent in Aviation', icon: 'translate', desc: 'Terminer un parcours métier en entier' },
   { id: 'streak3', title: 'Long-courrier', icon: 'calendar_month', desc: '3 jours d\'affilée' },
 ]
 
@@ -53,10 +53,13 @@ export const rankFor = (xp) => {
   return { ...r, next, progress }
 }
 
+// La première mission de chaque niveau est ouverte (on peut démarrer à son niveau),
+// les suivantes s'ouvrent quand la précédente du même niveau est terminée.
 export const isUnlocked = (state, trackId, index) => {
   if (index === 0) return true
   const track = TRACKS.find((t) => t.id === trackId)
   const prev = track.units[index - 1]
+  if (prev.level !== track.units[index].level) return true
   return !!state.units[prev.id]
 }
 
@@ -112,7 +115,7 @@ export function useProgress() {
         if (mistakes === 0) award('perfect')
         if (maxCombo >= 5) award('combo5')
         if (crashes >= 2) award('phoenix')
-        for (const tr of TRACKS) if (tr.units.every((u) => units[u.id])) award(tr.id)
+        if (TRACKS.some((tr) => tr.units.every((u) => units[u.id]))) award('track')
         if (streak.count >= 3) award('streak3')
 
         if (after.level > before.level) summary.levelUp = after

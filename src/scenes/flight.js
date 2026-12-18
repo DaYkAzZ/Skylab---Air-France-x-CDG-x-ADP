@@ -5,7 +5,16 @@ import { burst, puff, rand, seeded, sparkles, toLayer, wait } from './fx.js'
 const FIN = 'M-92,-22 L-160,-112 L-192,-112 L-152,-22 Z'
 const windows = Array.from({ length: 17 }, (_, i) => `<rect x="${-112 + i * 14}" y="-13" width="7" height="9" rx="2.5"/>`).join('')
 
-export function planeSvg(id = 'p') {
+// livery 'skylab' : neutre (avion du quiz qui peut s'écraser) · 'partner' : bandes Air France + logo officiel
+export function planeSvg(id = 'p', livery = 'skylab') {
+  const partner = livery === 'partner'
+  const stripes = partner
+    ? [-128, -119, -110].map((x) => `<path d="M${x},-22 L${x + 7},-22 L${x - 61},-112 L${x - 68},-112 Z" fill="#051039"/>`).join('') +
+      `<path d="M-101,-22 L-94,-22 L-162,-112 L-169,-112 Z" fill="#E1141C"/>`
+    : `<path d="M-122,-22 L-112,-22 L-180,-112 L-190,-112 Z" fill="#051039"/><path d="M-108,-22 L-100,-22 L-168,-112 L-176,-112 Z" fill="#D7141F"/>`
+  const title = partner
+    ? `<image href="/brand/air-france.png" x="30" y="-23" width="92" height="8" preserveAspectRatio="xMinYMid meet"/>`
+    : `<text x="-60" y="-16.5" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="9.5" letter-spacing="1.5" fill="#051039">SKYLAB</text>`
   return `
   <g class="plane">
     <g class="gear" opacity="0">
@@ -14,17 +23,14 @@ export function planeSvg(id = 'p') {
     </g>
     <path d="M-150,-3 L-210,-16 L-203,-3 L-152,8 Z" fill="#E6E7EA"/>
     <path d="${FIN}" fill="#F4F4F1"/>
-    <g clip-path="url(#${id}-fin)">
-      <path d="M-122,-22 L-112,-22 L-180,-112 L-190,-112 Z" fill="#051039"/>
-      <path d="M-108,-22 L-100,-22 L-168,-112 L-176,-112 Z" fill="#D7141F"/>
-    </g>
+    <g clip-path="url(#${id}-fin)">${stripes}</g>
     <path d="M-150,-24 L130,-24 C165,-24 186,-12 193,2 C186,14 165,24 130,24 L-120,24 C-150,24 -176,8 -197,-14 L-198,-20 C-186,-24 -170,-24 -150,-24 Z" fill="#F4F4F1"/>
     <path d="M-150,8 L189,8 C181,16 162,24 130,24 L-120,24 C-132,24 -142,18 -150,8 Z" fill="#E6E7EA"/>
-    <rect x="-140" y="4.5" width="322" height="2.5" fill="#D7141F"/>
+    ${partner ? '' : '<rect x="-140" y="4.5" width="322" height="2.5" fill="#D7141F"/>'}
     <g fill="#16181E">${windows}</g>
     <path d="M160,-15 L177,-11 L182,-4 L162,-5 Z" fill="#16181E"/>
     <rect x="135" y="-16" width="10" height="20" rx="2" fill="none" stroke="#C9CCD3" stroke-width="1.5"/>
-    <text x="-60" y="-16.5" font-family="Archivo, Arial, sans-serif" font-weight="900" font-size="9.5" letter-spacing="1.5" fill="#051039">SKYLAB</text>
+    ${title}
     <text x="-178" y="-1" font-family="'B612 Mono', monospace" font-weight="700" font-size="7" fill="#051039">F-SKYL</text>
     <path d="M-15,10 L-100,36 L-84,39 L32,14 Z" fill="#C9CCD3"/>
     <rect x="12" y="15" width="10" height="10" fill="#C9CCD3"/>
@@ -55,7 +61,7 @@ function cloudLayer(cls, n, [y0, y1], [s0, s1], fill, seed) {
   return `<g class="drift ${cls}">${out}</g>`
 }
 
-export function buildFlight(svg, ui) {
+export function buildFlight(svg, ui, opts = {}) {
   const dashes = Array.from({ length: 28 }, (_, i) => `<rect x="${i * 120}" y="733" width="60" height="5" fill="#F4F4F1"/>`).join('')
   svg.innerHTML = `
   <defs>
@@ -77,7 +83,7 @@ export function buildFlight(svg, ui) {
     <g class="drift dashes">${dashes}</g>
   </g>
   <g class="fx-back"></g>
-  <g transform="translate(1010 430) scale(1.25)"><g class="act"><g class="bob">${planeSvg('p')}</g></g></g>
+  <g transform="translate(1010 430) scale(1.25)"><g class="act"><g class="bob">${planeSvg('p', opts.livery)}</g></g></g>
   <g class="fx-front"></g>
   ${cloudLayer('near', 5, [810, 900], [2.0, 2.8], '#F2F5F8', 3)}`
 

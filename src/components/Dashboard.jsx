@@ -1,12 +1,13 @@
 import { useState } from 'react'
-import { TRACKS } from '../data/lessons.js'
+import { Fragment } from 'react'
+import { LEVELS, TRACKS, trackForJobs } from '../data/lessons.js'
 import { BADGES, DAILY_GOAL, rankFor, isUnlocked, destinationFor } from '../lib/store.js'
 import { Pictogram, Flap, Stripes } from './ui.jsx'
 import { Brand } from './Landing.jsx'
 
 // Hangar : les missions s'affichent comme un tableau des départs.
 export default function Dashboard({ state, onStart, onHome, onSignup }) {
-  const [trackId, setTrackId] = useState('english')
+  const [trackId, setTrackId] = useState(() => trackForJobs(state.profile?.jobs))
   const track = TRACKS.find((t) => t.id === trackId)
   const rank = rankFor(state.xp)
   const today = new Date().toISOString().slice(0, 10)
@@ -39,19 +40,22 @@ export default function Dashboard({ state, onStart, onHome, onSignup }) {
         <main className="dash-main">
           <span className="caps-label">Hangar</span>
           <h1 className="hello">{name ? `Bonjour ${name}.` : 'Bienvenue à bord.'}</h1>
-          <p className="muted">Chaque mission est un vol au départ de Paris-CDG. Choisis ta porte.</p>
+          <p className="muted">
+            Choisis ton métier, puis ton niveau. Les missions se jouent en anglais, comme en poste : l'aide en français reste
+            disponible sur chaque question.
+          </p>
 
           {TRACKS.length > 1 && (
-          <div className="tabs" role="tablist">
+          <div className="tabs tabs-jobs" role="tablist">
             {TRACKS.map((t) => {
               const done = t.units.filter((u) => state.units[u.id]).length
               return (
                 <button key={t.id} role="tab" aria-selected={t.id === trackId} className={`tab ${t.id === trackId ? 'active' : ''}`} onClick={() => setTrackId(t.id)}>
                   <Pictogram name={t.icon} tile tone={t.id === trackId ? 'yellow' : 'navy'} />
                   <span>
-                    <b>{t.title}</b>
+                    <b>{t.titleFr}</b>
                     <small className="mono">
-                      {done}/{t.units.length} vols
+                      {t.title} · {done}/{t.units.length}
                     </small>
                   </span>
                 </button>
@@ -78,14 +82,24 @@ export default function Dashboard({ state, onStart, onHome, onSignup }) {
               const unlocked = isUnlocked(state, track.id, i)
               const rec = state.units[u.id]
               const status = rec ? ['LANDED', 'white'] : i === nextIdx ? ['BOARDING', 'green'] : unlocked ? ['ON TIME', 'yellow'] : ['GATE CLOSED', 'red']
+              const newLevel = i === 0 || track.units[i - 1].level !== u.level
               return (
-                <button key={u.id} className={`dep-row ${unlocked ? '' : 'locked'} ${i === nextIdx ? 'next' : ''}`} disabled={!unlocked} onClick={() => onStart(u.id)}>
-                  <Flap className="dep-flight" text={`SKY${track.id === 'english' ? 1 : 2}0${i + 1}`} tone="yellow" />
+                <Fragment key={u.id}>
+                {newLevel && (
+                  <div className="dep-level">
+                    <span className="level-tag">{LEVELS[u.level]?.label}</span>
+                    <b>{LEVELS[u.level]?.name}</b>
+                    <small>{LEVELS[u.level]?.fr}</small>
+                  </div>
+                )}
+                <button className={`dep-row ${unlocked ? '' : 'locked'} ${i === nextIdx ? 'next' : ''}`} disabled={!unlocked} onClick={() => onStart(u.id)}>
+                  <Flap className="dep-flight" text={`SKY${TRACKS.indexOf(track) + 1}0${i + 1}`} tone="yellow" />
                   <Flap className="dep-dest" text={destinationFor(u.id)} />
                   <span className="dep-mission">
                     <Pictogram name={u.icon} />
                     <span>
                       {u.title}
+                      <small className="dep-desc">{u.desc}</small>
                       {rec && (
                         <span className="dep-stars">
                           {[1, 2, 3].map((n) => (
@@ -98,6 +112,7 @@ export default function Dashboard({ state, onStart, onHome, onSignup }) {
                   <Flap className="dep-gate" text={`${String.fromCharCode(66 + (i % 4))}${12 + i * 7}`} />
                   <Flap className="dep-status" text={status[0]} tone={status[1]} />
                 </button>
+                </Fragment>
               )
             })}
           </div>

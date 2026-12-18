@@ -65,17 +65,28 @@ export const sfx = {
   },
 }
 
-// Synthèse vocale anglaise pour les exercices d'écoute (voix britannique si dispo).
-export function speak(text, rate = 0.92) {
+// Synthèse vocale anglaise avec accent : à CDG on entend des Américains, des Britanniques,
+// des Indiens, des Australiens… L'accent demandé est utilisé si le navigateur a la voix, sinon une autre voix anglaise.
+export const ACCENTS = {
+  gb: { lang: 'en-GB', label: 'British' },
+  us: { lang: 'en-US', label: 'American' },
+  in: { lang: 'en-IN', label: 'Indian' },
+  au: { lang: 'en-AU', label: 'Australian' },
+}
+
+export function speak(text, rate = 0.92, accent = 'gb') {
   if (!('speechSynthesis' in window)) return false
   const u = new SpeechSynthesisUtterance(text)
   const voices = speechSynthesis.getVoices()
+  const lang = ACCENTS[accent]?.lang || 'en-GB'
   u.voice =
-    voices.find((v) => v.lang === 'en-GB' && /natural|online|google/i.test(v.name)) ||
+    voices.find((v) => v.lang === lang && /natural|online|google/i.test(v.name)) ||
+    voices.find((v) => v.lang === lang) ||
+    voices.find((v) => v.lang.replace('_', '-') === lang) ||
     voices.find((v) => v.lang === 'en-GB') ||
     voices.find((v) => v.lang.startsWith('en')) ||
     null
-  u.lang = u.voice?.lang || 'en-GB'
+  u.lang = u.voice?.lang || lang
   u.rate = rate
   speechSynthesis.cancel()
   speechSynthesis.speak(u)

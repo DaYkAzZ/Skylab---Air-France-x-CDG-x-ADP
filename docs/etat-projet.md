@@ -1,6 +1,6 @@
 ---
 title: État du projet
-date: 2026-12-17
+date: 2026-12-18
 tags: [etat, skylab]
 ---
 
@@ -9,35 +9,35 @@ tags: [etat, skylab]
 > [!IMPORTANT]
 > Mettre à jour cette note (et ajouter une entrée au [journal](journal/INDEX.md)) à chaque session qui modifie le projet.
 
-**Version :** prototype v0.4 · **Dernière mise à jour :** 2026-12-17
+**Version :** prototype v0.5 · **Dernière mise à jour :** 2026-12-18
 
 ## Ce qui fonctionne
 
-- **Direction artistique « Livrée & Signalétique »** appliquée partout ([Direction artistique](direction-artistique.md)) : tokens `src/theme/tokens.css`, thème papier (landing, inscription, hangar) et thème nuit (missions), pictogrammes Material Symbols au lieu des emojis, tableau des départs à volets, galons pour les grades, carte d'embarquement pour le résultat.
-- Landing page avec scène animée en fond, bande partenaires, métiers visés, CTA « Rejoindre le programme » et « Essayer une mission ».
-- Inscription en 3 étapes avec validation ([Inscription](inscription.md)).
-- Hangar (dashboard) : parcours **Anglais** (5 missions), carte « Cours à Paris-CDG » (présentiel), missions affichées en tableau des départs, grades, XP, objectif quotidien, badges, statut de candidature.
-- Missions : 48 questions (QCM, écoute TTS, phrase à reconstruire), 3 vies, file de rattrapage des erreurs, raccourci Entrée.
-- **Scènes métiers 3D par question** (terminal, sûreté, piste, cabine, vol) : voir [Scènes & animations](scenes-animations.md).
-- 3D optimisée : chargement différé, instanciation, qualité adaptative, overlay `?perf`.
-- Écran de résultat : étoiles, XP, précision, combo, promotion, badges.
-- **Outil de retour** (`src/components/Feedback.jsx`) : onglet jaune « Retour » en haut à droite sur toutes les pages. On clique dessus, on clique un élément, on écrit le retour, « Copier » met dans le presse-papier un texte prêt à coller dans une session Claude (page, taille d'écran, chemin CSS de l'élément, son texte, point cliqué, retour). Échap annule.
-- **POC de rendu 2.5D** sur `/poc-2d.html` (`src/poc2d/`) : scènes Comptoir et Vol en SVG animé, mêmes scénarios que la 3D, panneau « Comparer 2D / 3D ». 26 ko de JS contre 1,1 Mo pour la 3D. **Choix 2D / 3D en attente de l'utilisateur.**
-- Responsive desktop + mobile (vérifié en 375×812).
+- **Rendu 100 % 2.5D** (SVG + Web Animations API) : la 3D (Three.js) a été retirée le 2026-12-18 ([décision](decisions/2026-12-18-tout-en-2-5d.md)). App entière : 375 Ko de JS (120 Ko compressé), contre plus de 1,4 Mo avant.
+- **Contenu refondu à partir des besoins des étudiants** ([Parcours apprenant](parcours-apprenant.md)) : 6 parcours (agent·e d'escale, sûreté, piste, PNC, pilote/ATC, recrutement), niveaux A2 / B1 / B2 / niveau 4 OACI, **19 missions, 134 questions**, entièrement en anglais. Le français n'apparaît que via le bouton « Aide FR » de chaque question.
+- Exercices : dialogue (on entend un passager, un collègue ou un recruteur et on choisit sa réplique), écoute avec **accents** (britannique, américain, indien, australien) et version ralentie, phrase à compléter, phrase à reconstruire, QCM. Les réponses sont mélangées à l'affichage.
+- **Direction artistique « Livrée & Signalétique »** ([Direction artistique](direction-artistique.md)).
+- Landing avec avion 2.5D en livrée Air France, bande partenaires, métiers visés, CTA.
+- Inscription en 3 étapes ([Inscription](inscription.md)). Le hangar s'ouvre sur le parcours du métier choisi.
+- Hangar : onglet par métier, tableau des départs groupé par niveau (première mission de chaque niveau ouverte), carte « Cours à Paris-CDG », grades, XP, objectif quotidien, badges.
+- Missions : scène métier 2.5D animée par question ([Scènes & animations](scenes-animations.md)), 3 vies, erreurs rejouées en fin de mission, interface en anglais, résultat en carte d'embarquement.
+- Lien direct vers une mission : `/?unit=ps-welcome` (ids dans `src/data/tracks/`).
+- **Outil de retour** : onglet jaune « Retour » en haut à droite, sélection d'un élément, texte copié dans le presse-papier.
+- Responsive : sur ordinateur la scène occupe l'espace à droite du panneau ; sur téléphone elle est recadrée au-dessus du panneau sur les personnages.
 
 ## Limites connues
 
-- **Pas de cours de physique en ligne** : « cours en physique » voulait dire cours en présentiel à CDG. Le parcours physique a été retiré ; la scène 3D `forces` reste dans le code mais n'est plus utilisée.
-
 - **Aucun backend** : profil et progression en `localStorage` (clé `skylab.v1`). Les candidatures ne partent nulle part.
 - Pas d'auth, pas d'espace coordinateur / admin, pas d'export des inscrits.
-- La voix d'écoute dépend des voix installées sur l'appareil.
+- Voix et accents dépendent des voix installées sur l'appareil (sinon une autre voix anglaise est utilisée).
+- Contenu rédigé sans validation métier : à relire par les formateurs des partenaires (phraséologie OACI, procédures sûreté, vocabulaire piste).
+- Pas encore de test de positionnement : le niveau est choisi librement dans le tableau.
+- Pas de parcours Maintenance (annoncé « à venir » sur la landing).
+- **Logos partenaires** intégrés (`public/brand/`), à valider avec les partenaires avant toute mise en ligne publique. L'avion qui peut s'écraser porte une livrée neutre SkyLab ; la livrée Air France est réservée au hero, à la piste et au terminal.
 - Le mode démo (sans inscription) crédite quand même l'XP.
-- **Logos partenaires** : emplacements prêts (`public/brand/air-france.svg|png`, `groupe-adp.svg|png`, `paris-aeroport.svg|png`). Tant qu'un fichier manque, le nom s'affiche en texte. **Intégrés :** `air-france.png` (bande partenaires + fuselage), `groupe-adp.png` et `paris-aeroport.png` (bande partenaires, affichés plus grands car verticaux). Le logo Air France apparaît aussi sur le fuselage de l'avion « partner ».
-- **Livrée et crash** : l'avion du quiz (qui peut s'écraser) porte une livrée neutre SkyLab ; la livrée Air France (bandes de dérive + logo) est réservée au hero, à la piste et au terminal. À valider avec Air France (option a de la DA §8).
 
 ## Prochaines étapes
 
-Voir [Roadmap](roadmap.md).
+Voir [Roadmap](roadmap.md). Priorités issues de l'approche utilisateur : tester avec de vrais étudiants, test de positionnement, exercices de prononciation (micro), validation du contenu par les formateurs.
 
-Related: [Architecture technique](architecture.md), [Roadmap](roadmap.md), [Journal](journal/INDEX.md)
+Related: [Architecture technique](architecture.md), [Parcours apprenant](parcours-apprenant.md), [Roadmap](roadmap.md), [Journal](journal/INDEX.md)

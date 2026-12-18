@@ -347,3 +347,37 @@ p { margin: 0; }
 .fb-panel textarea { width: 100%; padding: 10px 12px; border-radius: var(--r-2); border: 1px solid #d9dbe3; font: inherit; color: var(--navy-900); resize: vertical; outline: none; }
 .fb-panel textarea:focus { border-color: var(--navy-900); }
 .fb-panel .row.end { margin-top: 0; }
+
+/* ---------- v0.5 : parcours métiers, niveaux, exercices en anglais ---------- */
+.tabs-jobs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+.dep-level { display: flex; align-items: baseline; gap: var(--sp-3); padding: var(--sp-3) var(--sp-5) var(--sp-2); border-top: 1px solid rgba(255, 255, 255, 0.12); color: #f2f3f7; }
+.dep-level b { font-family: var(--font-display); font-stretch: var(--display-stretch); font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: 0.04em; }
+.dep-level small { color: #8f96b3; font-size: var(--fs-xs); }
+.level-tag { display: inline-block; padding: 2px 7px; border-radius: 2px; background: var(--sign-black, #16181e); color: var(--sign-yellow); font: 700 11px var(--font-mono); letter-spacing: 0.04em; }
+.dep-level .level-tag { background: var(--sign-yellow); color: var(--sign-black); }
+.unit-chip .level-tag { margin-left: 6px; }
+.dep-desc { display: block; color: #8f96b3; font-weight: 400; font-size: var(--fs-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.q-accent { margin-left: auto; padding: 2px 8px; border-radius: 2px; background: var(--surface-2); color: var(--ink-2, var(--ink)); text-transform: none; letter-spacing: 0; }
+.listen-row.is-dialogue { align-items: flex-start; }
+.bubble { position: relative; flex: 1; min-width: 0; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-2); background: var(--surface-2); }
+.bubble::before { content: ''; position: absolute; left: -7px; top: 18px; border: 7px solid transparent; border-left: 0; border-right-color: var(--surface-2); }
+.bubble p { margin: 2px 0 0; font-size: var(--fs-md, 1rem); line-height: var(--lh-snug); }
+.gap-text { margin: calc(-1 * var(--sp-3)) 0 var(--sp-5); padding: var(--sp-3) var(--sp-4); border-left: 4px solid var(--sign-yellow); background: var(--surface-2); border-radius: 0 var(--r-2) var(--r-2) 0; font-size: var(--fs-lg, 1.1rem); line-height: 1.5; }
+.gap { display: inline-block; min-width: 70px; padding: 0 6px; border-bottom: 2px solid var(--ink-3); font-weight: var(--fw-bold); text-align: center; }
+.gap.filled { border-color: var(--sign-yellow); }
+.order > small { display: block; margin-top: var(--sp-2); }
+.fr-help { margin-top: var(--sp-4); font-size: var(--fs-sm); }
+.fr-help p { margin: 0; padding: var(--sp-2) var(--sp-3); border-radius: var(--r-1); background: var(--surface-2); color: var(--ink-2, var(--ink)); }
+.fr-help p b { margin-right: 6px; font: 700 11px var(--font-mono); color: var(--red-600); }
+.link-btn { display: inline-flex; align-items: center; gap: 6px; padding: 4px 0; background: none; border: 0; color: var(--ink-3); font: inherit; font-size: var(--fs-sm); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.link-btn:hover { color: var(--ink); }
+/* Sur ordinateur, la scène occupe l'espace à droite du panneau de questions (les personnages restent visibles). */
+@media (min-width: 900px) {
+  .lesson .scene2d.scene { --scene-left: calc(3vw + min(520px, 94vw) - 48px); left: var(--scene-left); width: calc(100% - var(--scene-left)); }
+}
+.tabs-jobs { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.tabs-jobs .tab small { font-family: var(--font-text); }
+/* Téléphone : la scène occupe la bande visible au-dessus du panneau de questions. */
+@media (max-width: 700px) {
+  .lesson .scene2d.scene { height: 40vh; bottom: auto; }
+}

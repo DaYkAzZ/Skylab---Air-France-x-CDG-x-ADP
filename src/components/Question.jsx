@@ -1,19 +1,35 @@
 import { useEffect, useMemo, useState } from 'react'
-import { speak, sfx } from '../lib/audio.js'
+import { ACCENTS, speak, sfx } from '../lib/audio.js'
 import { Pictogram } from './ui.jsx'
 
-// Affiche une question et remonte la réponse choisie via onChange(value | null).
-// value : index (mcq/listen) ou tableau de mots (order).
+// Une question, entièrement en anglais (immersion). Le français n'apparaît que sur demande (« Aide FR »).
+// onChange(value | null) : index de la réponse d'origine (choix) ou tableau de mots (order).
+const KIND = {
+  mcq: ['checklist', 'Choose the best answer'],
+  fill: ['edit_note', 'Fill the gap'],
+  listen: ['headphones', 'Listening'],
+  dialogue: ['forum', 'Dialogue · Reply'],
+  order: ['reorder', 'Build the sentence'],
+}
+
 export default function Question({ q, locked, onChange }) {
   const [sel, setSel] = useState(null)
   const [built, setBuilt] = useState([]) // indices des tuiles posées (order)
+  const [hint, setHint] = useState(false)
+  const audio = q.type === 'listen' || q.type === 'dialogue'
 
   useEffect(() => {
     setSel(null)
     setBuilt([])
-    if (q.type === 'listen') setTimeout(() => speak(q.say), 350)
+    setHint(false)
+    if (audio) {
+      const t = setTimeout(() => speak(q.say, 0.92, q.accent), 450)
+      return () => clearTimeout(t)
+    }
   }, [q])
 
+  // Les réponses sont mélangées à l'affichage (dans les données, la bonne réponse peut être toujours la même).
+  const order = useMemo(() => (q.choices ? shuffle(q.choices.map((_, i) => i)) : []), [q])
   const tiles = useMemo(() => (q.type === 'order' ? shuffle(q.words.map((w, i) => ({ w, i }))) : []), [q])
 
   const pick = (i) => {
@@ -31,29 +47,49 @@ export default function Question({ q, locked, onChange }) {
     onChange(next.length ? next.map((k) => q.words[k]) : null)
   }
 
+  const [icon, label] = KIND[q.type] || KIND.mcq
+  const gapText = q.type === 'fill' ? q.text.split('___') : null
+
   return (
     <div className="question">
       <div className="q-kind">
-        <Pictogram name={q.type === 'listen' ? 'headphones' : q.type === 'order' ? 'reorder' : 'checklist'} />
-        {q.type === 'listen' ? 'Listening · Écoute' : q.type === 'order' ? 'Word order · Construis la phrase' : 'Choose · Choisis la bonne réponse'}
+        <Pictogram name={icon} />
+        {label}
+        {audio && q.accent && <span className="q-accent">{ACCENTS[q.accent]?.label} accent</span>}
       </div>
-      <h2 className="q-prompt">{q.prompt}</h2>
 
-      {q.type === 'listen' && (
-        <div className="listen-row">
-          <button className="speaker" onClick={() => speak(q.say)} title="Réécouter">
+      {audio && (
+        <div className={`listen-row ${q.type === 'dialogue' ? 'is-dialogue' : ''}`}>
+          <button className="speaker" onClick={() => speak(q.say, 0.92, q.accent)} title="Play again">
             <Pictogram name="volume_up" size={30} />
           </button>
-          <button className="speaker slow" onClick={() => speak(q.say, 0.6)} title="Ralenti">
+          <button className="speaker slow" onClick={() => speak(q.say, 0.6, q.accent)} title="Slower">
             <Pictogram name="slow_motion_video" size={22} />
           </button>
-          <span className="hint">Écoutez le message radio / l'annonce</span>
+          {q.type === 'dialogue' ? (
+            <div className="bubble">
+              <span className="caps-label">{q.who}</span>
+              {locked || hint ? <p>“{q.say}”</p> : <p className="muted">Listen first… the text appears after your answer.</p>}
+            </div>
+          ) : (
+            <span className="hint">Listen to the announcement or radio message</span>
+          )}
         </div>
       )}
 
-      {(q.type === 'mcq' || q.type === 'listen') && (
+      <h2 className="q-prompt">{q.prompt}</h2>
+
+      {gapText && (
+        <p className="gap-text">
+          {gapText[0]}
+          <span className={`gap ${sel != null ? 'filled' : ''}`}>{sel != null ? q.choices[sel] : '_____'}</span>
+          {gapText[1]}
+        </p>
+      )}
+
+      {q.type !== 'order' && (
         <div className="choices">
-          {q.choices.map((c, i) => (
+          {order.map((i, k) => (
             <button
               key={i}
               className={`choice ${sel === i ? 'selected' : ''} ${locked && i === q.answer ? 'right' : ''} ${
@@ -61,8 +97,8 @@ export default function Question({ q, locked, onChange }) {
               }`}
               onClick={() => pick(i)}
             >
-              <span className="key">{String.fromCharCode(65 + i)}</span>
-              {c}
+              <span className="key">{String.fromCharCode(65 + k)}</span>
+              {q.choices[i]}
             </button>
           ))}
         </div>
@@ -71,7 +107,7 @@ export default function Question({ q, locked, onChange }) {
       {q.type === 'order' && (
         <div className="order">
           <div className="answer-line">
-            {built.length === 0 && <span className="placeholder">Touchez les mots dans l'ordre…</span>}
+            {built.length === 0 && <span className="placeholder">Tap the words in the right order…</span>}
             {built.map((i) => (
               <button key={i} className="tile placed" onClick={() => toggleTile(i)}>
                 {q.words[i]}
@@ -85,6 +121,21 @@ export default function Question({ q, locked, onChange }) {
               </button>
             ))}
           </div>
+          {q.words.length > q.answer.length && <small className="muted">One word is not needed.</small>}
+        </div>
+      )}
+
+      {q.fr && (
+        <div className="fr-help">
+          {hint ? (
+            <p>
+              <b>FR</b> {q.fr}
+            </p>
+          ) : (
+            <button className="link-btn" onClick={() => setHint(true)}>
+              <Pictogram name="translate" /> Aide FR
+            </button>
+          )}
         </div>
       )}
     </div>

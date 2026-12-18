@@ -1,0 +1,18 @@
+/* Scènes 2.5D (SVG + Web Animations API) : animations de décor et humeurs des personnages. */
+.scene2d { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.drift { animation: drift 90s linear infinite; }
+.drift.mid { animation-duration: 45s; }
+.drift.near { animation-duration: 16s; }
+.drift.dashes { animation: dash .35s linear infinite; }
+@keyframes drift { to { transform: translateX(-1600px); } }
+@keyframes dash { to { transform: translateX(-120px); } }
+.bob { animation: bob 3.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(-.6deg); } }
+.blink { animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes roll { to { stroke-dashoffset: -44; } }
+.rig .j-mouth > * { display: none; }
+.rig[data-mood='neutral'] .m-neutral, .rig[data-mood='happy'] .m-happy, .rig[data-mood='oh'] .m-oh, .rig[data-mood='sad'] .m-sad { display: inline; }
+@media (prefers-reduced-motion: reduce) {
+  .drift, .bob { animation: none; }
+}

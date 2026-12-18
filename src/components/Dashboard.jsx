@@ -1,22 +1,48 @@
-import { useState } from 'react'
-import { Fragment } from 'react'
+import { useMemo, useState } from 'react'
 import { LEVELS, TRACKS, trackForJobs } from '../data/lessons.js'
 import { BADGES, DAILY_GOAL, rankFor, isUnlocked, destinationFor } from '../lib/store.js'
-import { Pictogram, Flap, Stripes } from './ui.jsx'
+import { Pictogram, Stripes } from './ui.jsx'
+import HangarScene from './HangarScene.jsx'
 import { Brand } from './Landing.jsx'
 
-// Hangar : les missions s'affichent comme un tableau des départs.
+const STAMP = { done: 'DONE', next: 'READY', open: 'OPEN', locked: 'LOCKED' }
+
+// Hangar : une scène 2.5D par baie (= un métier), puis les ordres de mission de la baie choisie.
 export default function Dashboard({ state, onStart, onHome, onSignup }) {
   const [trackId, setTrackId] = useState(() => trackForJobs(state.profile?.jobs))
-  const track = TRACKS.find((t) => t.id === trackId)
+  const idx = Math.max(0, TRACKS.findIndex((t) => t.id === trackId))
+  const track = TRACKS[idx]
   const rank = rankFor(state.xp)
   const today = new Date().toISOString().slice(0, 10)
   const daily = state.dailyXp.date === today ? state.dailyXp.xp : 0
   const name = state.profile?.firstName
   const nextIdx = track.units.findIndex((u, i) => !state.units[u.id] && isUnlocked(state, track.id, i))
+  const code = (i) => String(i + 1).padStart(2, '0')
+  const doneOf = (t) => t.units.filter((u) => state.units[u.id]).length
+  const bays = useMemo(
+    () => TRACKS.map((t, i) => ({ id: t.id, code: code(i), name: t.titleFr, sub: t.title.toUpperCase(), done: doneOf(t), total: t.units.length })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [state.units],
+  )
+  const select = (i) => setTrackId(TRACKS[(i + TRACKS.length) % TRACKS.length].id)
+  const onKey = (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+      e.preventDefault()
+      const n = (idx + (e.key === 'ArrowRight' ? 1 : -1) + TRACKS.length) % TRACKS.length
+      select(n)
+      e.currentTarget.querySelectorAll('[role=tab]')[n]?.focus()
+    }
+  }
+
+  // Missions groupées par niveau, dans l'ordre du parcours.
+  const groups = []
+  track.units.forEach((u, i) => {
+    if (!groups.length || groups.at(-1).level !== u.level) groups.push({ level: u.level, items: [] })
+    groups.at(-1).items.push({ u, i })
+  })
 
   return (
-    <div className="dash">
+    <div className="dash hangar" data-theme="night">
       <header className="topbar" data-theme="night">
         <Brand onClick={onHome} />
         <div className="top-stats">
@@ -36,85 +62,109 @@ export default function Dashboard({ state, onStart, onHome, onSignup }) {
         </div>
       </header>
 
+      <section className="hg-stage">
+        <HangarScene bays={bays} active={idx} />
+        <div className="hg-head">
+          <span className="caps-label">Hangar SkyLab · Paris-CDG</span>
+          <h1 className="hello">{name ? `Bonjour ${name}.` : 'Bienvenue au hangar.'}</h1>
+          <p>Une baie par métier. Choisis la tienne, puis ta mission : tout se joue en anglais, l'aide en français reste là.</p>
+        </div>
+        <button className="hg-arrow prev" onClick={() => select(idx - 1)} aria-label="Baie précédente">
+          <Pictogram name="chevron_left" />
+        </button>
+        <button className="hg-arrow next" onClick={() => select(idx + 1)} aria-label="Baie suivante">
+          <Pictogram name="chevron_right" />
+        </button>
+      </section>
+
+      <nav className="hg-bays" role="tablist" aria-label="Baies du hangar (métiers)" onKeyDown={onKey}>
+        {TRACKS.map((t, i) => {
+          const done = doneOf(t)
+          const on = i === idx
+          return (
+            <button key={t.id} role="tab" aria-selected={on} tabIndex={on ? 0 : -1} className={`hg-bay ${on ? 'on' : ''}`} onClick={() => select(i)}>
+              <span className="hg-bay-code mono">{code(i)}</span>
+              <span className="hg-bay-txt">
+                <b>{t.titleFr}</b>
+                <small>
+                  {t.title} · {done}/{t.units.length}
+                </small>
+              </span>
+              <span className="hg-bay-bar" style={{ '--p': done / t.units.length }} />
+            </button>
+          )
+        })}
+      </nav>
+
       <div className="dash-body">
         <main className="dash-main">
-          <span className="caps-label">Hangar</span>
-          <h1 className="hello">{name ? `Bonjour ${name}.` : 'Bienvenue à bord.'}</h1>
-          <p className="muted">
-            Choisis ton métier, puis ton niveau. Les missions se jouent en anglais, comme en poste : l'aide en français reste
-            disponible sur chaque question.
-          </p>
-
-          {TRACKS.length > 1 && (
-          <div className="tabs tabs-jobs" role="tablist">
-            {TRACKS.map((t) => {
-              const done = t.units.filter((u) => state.units[u.id]).length
-              return (
-                <button key={t.id} role="tab" aria-selected={t.id === trackId} className={`tab ${t.id === trackId ? 'active' : ''}`} onClick={() => setTrackId(t.id)}>
-                  <Pictogram name={t.icon} tile tone={t.id === trackId ? 'yellow' : 'navy'} />
-                  <span>
-                    <b>{t.titleFr}</b>
-                    <small className="mono">
-                      {t.title} · {done}/{t.units.length}
-                    </small>
-                  </span>
-                </button>
-              )
-            })}
+          <div className="wo-head">
+            <Pictogram name={track.icon} tile tone="yellow" />
+            <div>
+              <span className="caps-label">Baie {code(idx)} · Ordres de mission</span>
+              <h2>
+                {track.titleFr} <em>{track.title}</em>
+              </h2>
+            </div>
+            <span className="wo-count mono">
+              {doneOf(track)}/{track.units.length}
+            </span>
           </div>
-          )}
 
-          <div className="departures" data-theme="night">
-            <div className="dep-head">
-              <span className="dep-title">
-                <Pictogram name="flight_takeoff" /> Départs <em>Departures</em>
-              </span>
-              <span className="mono muted dep-sub">CDG · {track.title.toUpperCase()}</span>
-            </div>
-            <div className="dep-cols caps-label">
-              <span className="dep-flight">Vol</span>
-              <span className="dep-dest" title="Destination">Dest.</span>
-              <span>Mission</span>
-              <span className="dep-gate">Porte</span>
-              <span>Statut</span>
-            </div>
-            {track.units.map((u, i) => {
-              const unlocked = isUnlocked(state, track.id, i)
-              const rec = state.units[u.id]
-              const status = rec ? ['LANDED', 'white'] : i === nextIdx ? ['BOARDING', 'green'] : unlocked ? ['ON TIME', 'yellow'] : ['GATE CLOSED', 'red']
-              const newLevel = i === 0 || track.units[i - 1].level !== u.level
-              return (
-                <Fragment key={u.id}>
-                {newLevel && (
-                  <div className="dep-level">
-                    <span className="level-tag">{LEVELS[u.level]?.label}</span>
-                    <b>{LEVELS[u.level]?.name}</b>
-                    <small>{LEVELS[u.level]?.fr}</small>
-                  </div>
-                )}
-                <button className={`dep-row ${unlocked ? '' : 'locked'} ${i === nextIdx ? 'next' : ''}`} disabled={!unlocked} onClick={() => onStart(u.id)}>
-                  <Flap className="dep-flight" text={`SKY${TRACKS.indexOf(track) + 1}0${i + 1}`} tone="yellow" />
-                  <Flap className="dep-dest" text={destinationFor(u.id)} />
-                  <span className="dep-mission">
-                    <Pictogram name={u.icon} />
-                    <span>
-                      {u.title}
-                      <small className="dep-desc">{u.desc}</small>
-                      {rec && (
-                        <span className="dep-stars">
-                          {[1, 2, 3].map((n) => (
-                            <span key={n} className={n <= rec.stars ? 'on' : ''} />
-                          ))}
+          <div className="wo-levels" key={track.id}>
+            {groups.map(({ level, items }) => (
+              <section className="wo-level" key={level}>
+                <div className="wo-level-head">
+                  <span className="level-tag">{LEVELS[level]?.label}</span>
+                  <b>{LEVELS[level]?.name}</b>
+                  <small>{LEVELS[level]?.fr}</small>
+                </div>
+                <div className="wo-grid">
+                  {items.map(({ u, i }) => {
+                    const unlocked = isUnlocked(state, track.id, i)
+                    const rec = state.units[u.id]
+                    const st = rec ? 'done' : i === nextIdx ? 'next' : unlocked ? 'open' : 'locked'
+                    return (
+                      <button key={u.id} className={`wo wo-${st}`} disabled={!unlocked} onClick={() => onStart(u.id)} style={{ '--d': `${i * 60}ms` }}>
+                        <span className="wo-top">
+                          <span className="mono wo-code">
+                            WO-SKY{idx + 1}0{i + 1} · {destinationFor(u.id)}
+                          </span>
+                          <span className="wo-stamp">{STAMP[st]}</span>
                         </span>
-                      )}
-                    </span>
-                  </span>
-                  <Flap className="dep-gate" text={`${String.fromCharCode(66 + (i % 4))}${12 + i * 7}`} />
-                  <Flap className="dep-status" text={status[0]} tone={status[1]} />
-                </button>
-                </Fragment>
-              )
-            })}
+                        <span className="wo-title">
+                          <Pictogram name={u.icon} />
+                          <b>{u.title}</b>
+                        </span>
+                        <small className="wo-desc">{u.desc}</small>
+                        <span className="wo-foot">
+                          {rec ? (
+                            <span className="dep-stars">
+                              {[1, 2, 3].map((n) => (
+                                <span key={n} className={n <= rec.stars ? 'on' : ''} />
+                              ))}
+                            </span>
+                          ) : (
+                            <span />
+                          )}
+                          <span className="wo-go">
+                            {!unlocked ? (
+                              <>
+                                <Pictogram name="lock" /> Verrouillée
+                              </>
+                            ) : (
+                              <>
+                                {rec ? 'Rejouer' : 'Commencer'} <Pictogram name="arrow_forward" />
+                              </>
+                            )}
+                          </span>
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+              </section>
+            ))}
           </div>
         </main>
 

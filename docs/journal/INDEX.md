@@ -16,5 +16,6 @@ tags: [index, journal]
 - [2026-12-18 — Audit Air France](2026-12-18-audit-air-france.md): exigences d'anglais par métier vs contenu, manques prioritaires
 - [2026-12-18 — Landing multi-métiers](2026-12-18-landing-multi-metiers.md): hero qui fait défiler les métiers, tableau des métiers, puis allègement (retour « trop chargé »)
 - [2026-12-18 — Décors CDG](2026-12-18-decors-cdg.md): hall voûté du 2E, signalétique, A350, tenues d'après photos
+- [2026-12-18 — Hangar immersif](2026-12-18-hangar-immersif.md): une baie 2.5D animée par métier, travelling caméra, ordres de mission
 
 Up: [Vault](../README.md)

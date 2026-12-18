@@ -10,6 +10,7 @@ Fait :
 
 - ~~Animations métiers~~ (v0.2), ~~Direction artistique~~ (v0.3), ~~Logos partenaires + outil de retour~~ (v0.4).
 - ~~Choix du rendu~~ : tout en 2.5D, 3D retirée (v0.5, [décision](decisions/2026-12-18-tout-en-2-5d.md)).
+- ~~Hangar immersif~~ : une baie 2.5D animée par métier, travelling entre les baies, missions en ordres de mission (v0.7).
 - ~~Contenu centré apprenant~~ : 6 parcours métier, niveaux A2 → OACI 4, 19 missions en anglais (v0.5, [Parcours apprenant](parcours-apprenant.md)).
 
 À faire, par priorité (issue de l'approche utilisateur et de l'[audit Air France](audit-formations-air-france.md)) :

@@ -9,7 +9,7 @@ tags: [etat, skylab]
 > [!IMPORTANT]
 > Mettre à jour cette note (et ajouter une entrée au [journal](journal/INDEX.md)) à chaque session qui modifie le projet.
 
-**Version :** prototype v0.6 · **Dernière mise à jour :** 2026-12-18
+**Version :** prototype v0.7 · **Dernière mise à jour :** 2026-12-18
 
 ## Ce qui fonctionne
 
@@ -20,7 +20,7 @@ tags: [etat, skylab]
 - **Direction artistique « Livrée & Signalétique »** ([Direction artistique](direction-artistique.md)).
 - **Landing multi-métiers (v0.6)** : le hero fait défiler les 6 métiers (scène 2.5D, titre « prêt pour le comptoir / la sûreté / la piste… »), petits onglets cliquables avec barre de progression ; tableau des 6 parcours ouverts, cliquables vers leur première mission, et une ligne « Bientôt » pour 5 autres métiers (maintenance, fret, PMR, accueil, coordination avion) avec l'anglais exigé issu de l'[audit](audit-formations-air-france.md).
 - Inscription en 3 étapes ([Inscription](inscription.md)). Le hangar s'ouvre sur le parcours du métier choisi.
-- Hangar : onglet par métier, tableau des départs groupé par niveau (première mission de chaque niveau ouverte), carte « Cours à Paris-CDG », grades, XP, objectif quotidien, badges.
+- **Hangar immersif (v0.7)** : une scène 2.5D de hangar avec **une baie par métier** (comptoir école, portique et rayons X, A350 et placeur, maquette de cabine, simulateur sur vérins, bureau d'entretien). Choisir un métier fait glisser la caméra (parallaxe sur 3 plans), la baie s'allume et joue **sa propre animation en boucle**. Sous la scène : onglets de baies, puis les missions en « ordres de mission » (READY / OPEN / DONE / LOCKED) groupés par niveau. Carte « Cours à Paris-CDG », grades, XP, objectif quotidien, badges. Voir [Scènes & animations](scenes-animations.md#hangar).
 - Missions : scène métier 2.5D animée par question ([Scènes & animations](scenes-animations.md)), 3 vies, erreurs rejouées en fin de mission, interface en anglais, résultat en carte d'embarquement.
 - Lien direct vers une mission : `/?unit=ps-welcome` (ids dans `src/data/tracks/`).
 - **Outil de retour** : onglet jaune « Retour » en haut à droite, sélection d'un élément, texte copié dans le presse-papier.
@@ -43,7 +43,7 @@ tags: [etat, skylab]
 
 1. Lire ce fichier, puis [Parcours apprenant](parcours-apprenant.md) (le « pourquoi » du contenu) et [Contenu pédagogique](contenu-pedagogique.md) (le format des missions).
 2. Lancer : `npm install` puis `npm run dev` (http://localhost:5173). Une mission directe : `/?unit=ps-welcome`.
-3. Dernier commit poussé : le commit « feat: v0.6 » sur `origin/main` (voir `git log`). Hors commit volontairement : voir [Workflow git](workflow-git.md).
+3. Dernier commit poussé : le commit « feat: v0.7 » sur `origin/main` (voir `git log`). Hors commit volontairement : voir [Workflow git](workflow-git.md).
 4. Pour committer : relancer un agent Haiku de commit (l'ancien appartenait à la session précédente), cf. [Workflow git](workflow-git.md).
 5. Préférences de l'utilisateur à respecter :
    - rendu **2.5D uniquement** (plus de 3D) ;

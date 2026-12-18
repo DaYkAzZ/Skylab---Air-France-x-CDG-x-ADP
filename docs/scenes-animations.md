@@ -29,6 +29,27 @@ tags: [2-5d, animation, skylab]
 
 Mapping : `scene` du parcours (`src/data/tracks/*.js`), surchargé par question. Fonction `sceneFor(unit, q)`.
 
+## Hangar
+
+Écran d'accueil de l'apprenant (`src/components/Dashboard.jsx`), dessiné par `src/scenes/hangar.js` via `src/components/HangarScene.jsx`.
+
+- **Une seule scène** de N baies de 1600 unités côte à côte. Changer de métier fait glisser la caméra (transition CSS de 1,5 s) ; trois plans en **parallaxe** : fond (portes ouvertes sur l'aire de trafic au crépuscule, ×0,55), milieu (sol, charpente, colonnes, ateliers, ×1), avant (palans, servantes d'outils, ×1,3).
+- À l'arrivée, la baie **s'allume** (cônes de lumière qui clignotent puis se stabilisent, voile sombre retiré) et sa boucle démarre ; la baie quittée s'arrête et se remet à zéro. Une seule baie anime à la fois.
+- Panneau suspendu par baie : numéro, métier, progression (une case jaune par mission terminée).
+
+| Baie | Métier | Boucle |
+|---|---|---|
+| 01 `passenger` | escale | un passager (3 tenues en rotation) arrive avec sa valise, tend son passeport, la valise passe sur la balance, la carte d'embarquement sort, le passager repart |
+| 02 `security` | sûreté | bacs en continu dans les rayons X, passage du portique (rouge puis vert), « CLEAR » à l'écran, geste de l'agent |
+| 03 `ramp` | piste | A350 au hangar (flamme REMOVE BEFORE FLIGHT), signaux du placeur (avancez, ralentissez, stop), train de chariots qui traverse |
+| 04 `cabin` | PNC | maquette de cabine : démonstration de sécurité (issues, masque, ceinture), consigne lumineuse |
+| 05 `flightdeck` | pilote / ATC | simulateur sur vérins (hexapode recalculé à chaque image), horizon qui bouge dans le pare-brise, pilote et instructeur |
+| 06 `career` | recrutement | candidat qui entre dans le bureau vitré, poignée de main, tampon « HIRED » |
+
+- Technique : `runner(cycle, reset)` enchaîne les étapes ; chaque étape passe par `step()`, qui interrompt la boucle dès qu'on quitte la baie. `placeQ()` évite les `AbortError` des animations interrompues.
+- Téléphone : `viewBox` recadrée sur le centre de la baie (`200 300 1200 600`), onglets de baies défilants.
+- `prefers-reduced-motion` : pas de travelling ni de boucle, la baie s'allume directement.
+
 ## Poids
 
 App entière : 375 Ko de JS (120 Ko compressé). Les scènes 2.5D représentent environ 60 Ko.

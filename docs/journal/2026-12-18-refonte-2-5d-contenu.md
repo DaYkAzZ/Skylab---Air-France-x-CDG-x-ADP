@@ -24,4 +24,9 @@ Demande : se mettre à la place d'un étudiant qui vise un métier de l'aérien,
 - Données : toutes les réponses dans les bornes, tous les mots des phrases à reconstruire présents.
 - Navigateur : mission complète jouée (erreur volontaire, vie perdue, question rejouée, carte de résultat 2 étoiles), hangar, scènes comptoir, sûreté, piste, cabine, vol en 1280 × 800 et en 375 × 812.
 
+## Passation
+
+- Commit `152e371` poussé sur `origin/main`.
+- Vault mis à jour pour la prochaine session : section « Reprendre le travail » dans [État du projet](../etat-projet.md), [Roadmap](../roadmap.md) repriorisée selon l'approche utilisateur, mentions 3D marquées comme historiques (DA, décision stack), [Workflow git](../workflow-git.md) précisé.
+
 Related: [État du projet](../etat-projet.md), [Contenu pédagogique](../contenu-pedagogique.md)

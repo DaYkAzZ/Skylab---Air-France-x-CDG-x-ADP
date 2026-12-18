@@ -134,7 +134,10 @@ Règles de signalétique : libellés courts en CAPITALES et en anglais (`GATE`, 
 6. **Interdits** : recolorer, déformer, ajouter une ombre ou un contour, animer, fusionner avec le logo SkyLab.
 7. **Logo SkyLab** : un mot-symbole Archivo étendu « SKYLAB » + « English » en Hind, avec un filet rouge. On supprime le carré dégradé pivoté.
 
-## 8. Livrée de l'avion 3D
+## 8. Livrée de l'avion
+
+> [!NOTE]
+> Depuis la v0.5 l'avion est dessiné en 2.5D : `planeSvg(id, livery)` dans `src/scenes/flight.js` (`livery` = `partner` pour la livrée Air France, `skylab` pour l'avion neutre du quiz). Les mentions de `src/three/` ci-dessous sont historiques.
 
 Modèle actuel : `src/three/Plane.jsx` (props `accent` et `accent2`, actuellement cyan et orange).
 
@@ -151,6 +154,9 @@ Modèle actuel : `src/three/Plane.jsx` (props `accent` et `accent2`, actuellemen
 > Mettre la livrée Air France sur un avion qui **s'écrase** dans le scénario `wrong` / `fail` risque de déplaire au partenaire. Deux options à soumettre à Air France : (a) on garde le crash, mais l'avion porte une livrée neutre « SkyLab » (blanc + filet rouge, sans logo) et la livrée AF est réservée aux scènes de succès et d'atterrissage ; (b) on remplace le crash par un incident non destructif (remise des gaz, retour au parking). Voir [Scènes & animations](scenes-animations.md).
 
 ## 9. Ambiance des scènes 3D
+
+> [!NOTE]
+> Historique : la 3D a été retirée en v0.5. Les principes (ciel de Roissy, couleurs froides, pas de dégradés hors ciel) s'appliquent aux scènes 2.5D de `src/scenes/`.
 
 - **Ciel de jour (« ciel de Roissy »)** : zénith `#5D7FAE`, horizon brumeux `#D9E1E8`, soleil bas et froid (lumière directionnelle `#FFF4E5`, intensité modérée), avec `Fog` couleur horizon. Pas de coucher de soleil orange-violet.
 - **Nuit / quiz** : fond `#030A26`. Ce sont les **feux de piste** qui donnent la couleur : bord de taxiway bleu `#2F6BFF`, axe vert `#19C46A`, piste blanche, stop bar rouge `#FF2A2A`. Le bloom ne s'applique qu'à ces sources ponctuelles (seuil élevé), pas à toute la scène.

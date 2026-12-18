@@ -36,6 +36,19 @@ tags: [etat, skylab]
 - **Logos partenaires** intégrés (`public/brand/`), à valider avec les partenaires avant toute mise en ligne publique. L'avion qui peut s'écraser porte une livrée neutre SkyLab ; la livrée Air France est réservée au hero, à la piste et au terminal.
 - Le mode démo (sans inscription) crédite quand même l'XP.
 
+## Reprendre le travail (nouvelle session)
+
+1. Lire ce fichier, puis [Parcours apprenant](parcours-apprenant.md) (le « pourquoi » du contenu) et [Contenu pédagogique](contenu-pedagogique.md) (le format des missions).
+2. Lancer : `npm install` puis `npm run dev` (http://localhost:5173). Une mission directe : `/?unit=ps-welcome`.
+3. Dernier commit poussé : `152e371` (v0.5) sur `origin/main`. Hors commit volontairement : voir [Workflow git](workflow-git.md).
+4. Pour committer : relancer un agent Haiku de commit (l'ancien appartenait à la session précédente), cf. [Workflow git](workflow-git.md).
+5. Préférences de l'utilisateur à respecter :
+   - rendu **2.5D uniquement** (plus de 3D) ;
+   - contenu **en anglais**, le français seulement en aide ;
+   - toujours partir du besoin de l'**étudiant** qui vise un métier de l'aérien ;
+   - « cours en physique » = cours **en présentiel** à CDG, jamais de cours de physique.
+6. En attente côté utilisateur : retour sur la v0.5 (niveaux, difficulté, scènes) et validation du contenu par les formateurs partenaires.
+
 ## Prochaines étapes
 
 Voir [Roadmap](roadmap.md). Priorités issues de l'approche utilisateur : tester avec de vrais étudiants, test de positionnement, exercices de prononciation (micro), validation du contenu par les formateurs.

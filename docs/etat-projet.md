@@ -9,15 +9,16 @@ tags: [etat, skylab]
 > [!IMPORTANT]
 > Mettre à jour cette note (et ajouter une entrée au [journal](journal/INDEX.md)) à chaque session qui modifie le projet.
 
-**Version :** prototype v0.5 · **Dernière mise à jour :** 2026-12-18
+**Version :** prototype v0.6 · **Dernière mise à jour :** 2026-12-18
 
 ## Ce qui fonctionne
 
 - **Rendu 100 % 2.5D** (SVG + Web Animations API) : la 3D (Three.js) a été retirée le 2026-12-18 ([décision](decisions/2026-12-18-tout-en-2-5d.md)). App entière : 375 Ko de JS (120 Ko compressé), contre plus de 1,4 Mo avant.
 - **Contenu refondu à partir des besoins des étudiants** ([Parcours apprenant](parcours-apprenant.md)) : 6 parcours (agent·e d'escale, sûreté, piste, PNC, pilote/ATC, recrutement), niveaux A2 / B1 / B2 / niveau 4 OACI, **19 missions, 134 questions**, entièrement en anglais. Le français n'apparaît que via le bouton « Aide FR » de chaque question.
 - Exercices : dialogue (on entend un passager, un collègue ou un recruteur et on choisit sa réplique), écoute avec **accents** (britannique, américain, indien, australien) et version ralentie, phrase à compléter, phrase à reconstruire, QCM. Les réponses sont mélangées à l'affichage.
+- **Décors Paris-CDG** : hall voûté du terminal 2E derrière le comptoir et la sûreté, façade du 2E et tour côté piste, A350 Air France détaillé, tenues Air France / sûreté / piste refaites d'après photos ([DA](direction-artistique.md)). À faire valider par ADP et Air France.
 - **Direction artistique « Livrée & Signalétique »** ([Direction artistique](direction-artistique.md)).
-- Landing avec avion 2.5D en livrée Air France, bande partenaires, métiers visés, CTA.
+- **Landing multi-métiers (v0.6)** : le hero fait défiler les 6 métiers (scène 2.5D, titre « prêt pour le comptoir / la sûreté / la piste… »), petits onglets cliquables avec barre de progression ; tableau des 6 parcours ouverts, cliquables vers leur première mission, et une ligne « Bientôt » pour 5 autres métiers (maintenance, fret, PMR, accueil, coordination avion) avec l'anglais exigé issu de l'[audit](audit-formations-air-france.md).
 - Inscription en 3 étapes ([Inscription](inscription.md)). Le hangar s'ouvre sur le parcours du métier choisi.
 - Hangar : onglet par métier, tableau des départs groupé par niveau (première mission de chaque niveau ouverte), carte « Cours à Paris-CDG », grades, XP, objectif quotidien, badges.
 - Missions : scène métier 2.5D animée par question ([Scènes & animations](scenes-animations.md)), 3 vies, erreurs rejouées en fin de mission, interface en anglais, résultat en carte d'embarquement.
@@ -27,12 +28,14 @@ tags: [etat, skylab]
 
 ## Limites connues
 
+- **Audit Air France du 2026-12-18** ([note](audit-formations-air-france.md)) : les situations métier sont bien couvertes, mais **aucun exercice oral ni écrit** alors que LILATE, Linguaskill, PSY0 cadets et FCL.055 évaluent l'oral ; parcours pilote calé sur OACI 4 alors qu'Air France exige le **niveau 5** (filière pro) ; pas de préparation aux certifications.
+
 - **Aucun backend** : profil et progression en `localStorage` (clé `skylab.v1`). Les candidatures ne partent nulle part.
 - Pas d'auth, pas d'espace coordinateur / admin, pas d'export des inscrits.
 - Voix et accents dépendent des voix installées sur l'appareil (sinon une autre voix anglaise est utilisée).
 - Contenu rédigé sans validation métier : à relire par les formateurs des partenaires (phraséologie OACI, procédures sûreté, vocabulaire piste).
 - Pas encore de test de positionnement : le niveau est choisi librement dans le tableau.
-- Pas de parcours Maintenance (annoncé « à venir » sur la landing).
+- Pas de parcours Maintenance, fret, PMR, accueil ni coordination avion (annoncés « bientôt » sur la landing ; leur niveau d'anglais exigé reste « à préciser »).
 - **Logos partenaires** intégrés (`public/brand/`), à valider avec les partenaires avant toute mise en ligne publique. L'avion qui peut s'écraser porte une livrée neutre SkyLab ; la livrée Air France est réservée au hero, à la piste et au terminal.
 - Le mode démo (sans inscription) crédite quand même l'XP.
 
@@ -40,7 +43,7 @@ tags: [etat, skylab]
 
 1. Lire ce fichier, puis [Parcours apprenant](parcours-apprenant.md) (le « pourquoi » du contenu) et [Contenu pédagogique](contenu-pedagogique.md) (le format des missions).
 2. Lancer : `npm install` puis `npm run dev` (http://localhost:5173). Une mission directe : `/?unit=ps-welcome`.
-3. Dernier commit poussé : `152e371` (v0.5) sur `origin/main`. Hors commit volontairement : voir [Workflow git](workflow-git.md).
+3. Dernier commit poussé : le commit « feat: v0.6 » sur `origin/main` (voir `git log`). Hors commit volontairement : voir [Workflow git](workflow-git.md).
 4. Pour committer : relancer un agent Haiku de commit (l'ancien appartenait à la session précédente), cf. [Workflow git](workflow-git.md).
 5. Préférences de l'utilisateur à respecter :
    - rendu **2.5D uniquement** (plus de 3D) ;
@@ -51,6 +54,6 @@ tags: [etat, skylab]
 
 ## Prochaines étapes
 
-Voir [Roadmap](roadmap.md). Priorités issues de l'approche utilisateur : tester avec de vrais étudiants, test de positionnement, exercices de prononciation (micro), validation du contenu par les formateurs.
+Voir [Roadmap](roadmap.md). Priorités issues de l'approche utilisateur et de l'[audit Air France](audit-formations-air-france.md) : production orale, préparation LILATE / Linguaskill, tester avec de vrais étudiants, test de positionnement, exercices de prononciation (micro), validation du contenu par les formateurs.
 
 Related: [Architecture technique](architecture.md), [Parcours apprenant](parcours-apprenant.md), [Roadmap](roadmap.md), [Journal](journal/INDEX.md)

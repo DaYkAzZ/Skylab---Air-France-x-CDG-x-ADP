@@ -12,8 +12,9 @@ Fait :
 - ~~Choix du rendu~~ : tout en 2.5D, 3D retirée (v0.5, [décision](decisions/2026-12-18-tout-en-2-5d.md)).
 - ~~Contenu centré apprenant~~ : 6 parcours métier, niveaux A2 → OACI 4, 19 missions en anglais (v0.5, [Parcours apprenant](parcours-apprenant.md)).
 
-À faire, par priorité (issue de l'approche utilisateur) :
+À faire, par priorité (issue de l'approche utilisateur et de l'[audit Air France](audit-formations-air-france.md)) :
 
+0. **Production orale + préparation aux certifications** (LILATE, Linguaskill, PSY0 cadets, FCL.055 niveau 5) : l'audit du 2026-12-18 montre que c'est le principal manque pour réussir les sélections. Voir aussi le point 4.
 1. **Tester avec de vrais étudiants** (5 à 8 jeunes visés par le programme) : compréhension des consignes en anglais, usage de l'aide FR, difficulté par niveau, envie de revenir.
 2. **Validation du contenu** par les formateurs Air France / Groupe ADP : phraséologie OACI, procédures sûreté, vocabulaire piste.
 3. **Test de positionnement** au début (10 questions) pour proposer le bon niveau au lieu du choix libre.

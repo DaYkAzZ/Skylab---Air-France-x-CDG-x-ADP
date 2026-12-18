@@ -12,7 +12,8 @@ tags: [2-5d, animation, skylab]
 
 - `src/components/Scene2D.jsx` : un `<svg>` 1600 × 900. Quand la scène change, il appelle `SCENES[scene](svg, ui, opts)` ; à chaque événement `{ type, id }` il joue `correct()`, `wrong()` (aussi pour `fail`) ou `finish()` (pour `land`).
 - **Cadrage** : la `viewBox` est recalculée à chaque redimensionnement pour centrer le point d'action de la scène (`FOCUS` dans `src/scenes/index.js`). Sur téléphone, on ne garde que le bas de la scène (personnages) dans la bande au-dessus du panneau.
-- `src/scenes/people.js` : personnages articulés (épaules, coudes, hanches, genoux, cou), visages (clignement, humeurs neutre / content / surpris / triste), tenues métier : passager, agent d'escale, sûreté, piste, placeur, PNC, pilote. Actions : marche, salut, hochement, « non » de la tête, joie, panique, poses.
+- `src/scenes/people.js` : personnages articulés (épaules, coudes, hanches, genoux, cou), visages (clignement, humeurs neutre / content / surpris / triste), tenues métier d'après les uniformes réels : passager, agent d'escale et PNC Air France (marine, foulard tricolore, option `skirt`), sûreté, piste et placeur (bandes réfléchissantes), pilote (veste à galons). Actions : marche, salut, hochement, « non » de la tête, joie, panique, poses.
+- `src/scenes/cdg.js` : décor Paris-CDG commun : hall du 2E en perspective (`hall2E`), panneaux jaunes (`yellowSign`) et pastilles de porte (`gateSign`). Voir [Direction artistique](direction-artistique.md).
 - `src/scenes/fx.js` : bouffées, gerbes balistiques (vêtements, débris, étincelles, étoiles).
 - Règle technique : une transformation CSS animée écrase l'attribut `transform` SVG du même élément ; on place avec un `<g transform>` et on anime un enfant.
 

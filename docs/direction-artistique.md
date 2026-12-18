@@ -175,4 +175,20 @@ Modèle actuel : `src/three/Plane.jsx` (props `accent` et `accent2`, actuellemen
 - [ ] Les chiffres et codes sont en B612 Mono.
 - [ ] Chaque écran contient au moins un objet du métier (carte d'embarquement, panneau, tableau, galon).
 
+## Décors et tenues d'après Paris-CDG (2026-12-18)
+
+Les scènes reprennent des éléments reconnaissables de Roissy, **redessinés** en 2.5D d'après des photos de référence. Les photos ont été regardées dans le navigateur, mais **aucune n'a été téléchargée ni intégrée** à l'app.
+
+| Élément | Ce qu'on a repris | Où | Référence |
+|---|---|---|---|
+| Hall du terminal 2E | voûte en coque elliptique vue dans l'axe : arcs de béton clair, lattes couleur bois, maillage de spots ronds, pignon vitré lumineux au fond, sol en pierre, moquette rouge des salles d'embarquement | `src/scenes/cdg.js` (`hall2E`), scènes comptoir et sûreté | photos du 2E sur Wikimedia Commons, par ex. [gates K51-K52](https://commons.wikimedia.org/wiki/File:CDG_terminal_gates_K51_and_K52.jpg) (CC0) |
+| Signalétique | panneaux jaunes à texte noir et pictogramme ; pastilles noires arrondies des portes (« K ») | `yellowSign`, `gateSign` | photos de halls d'enregistrement CDG (Commons) |
+| Aire de trafic | façade vitrée et coque du 2E, tour de contrôle | `src/scenes/ramp.js` | photos Commons du 2E côté piste |
+| A350 Air France | masque noir autour des vitres du cockpit, winglet recourbé, titre AIRFRANCE, bandes de dérive | `planeSvg(…, 'partner')` | photos Commons du F-HTYA, [AirlineGeeks](https://airlinegeeks.com/2025/01/17/livery-of-the-week-air-france/) |
+| Tenues Air France | bleu marine, chemise blanche, foulard bleu-blanc-rouge (escale, PNC) ; ceinture rouge et jupe pour les PNC ; pilote en veste marine à 4 galons dorés aux manches et casquette | `src/scenes/people.js` | uniforme Christian Lacroix (2005) : marine, gris, touches de rouge, foulards ([Irish Times](https://www.irishtimes.com/news/high-flyers-in-fashion-1.430763), [Air France, créations](https://corporate.airfrance.com/en/creations)) |
+| Sûreté et piste | tenue sombre marquée SÛRETÉ, chemise bleu clair, sans casquette ; gilet haute visibilité et bandes réfléchissantes aux jambes | `src/scenes/people.js` | interprétation générique (les prestataires de sûreté varient) |
+
+> [!WARNING]
+> Le terminal 2E (architecte Paul Andreu) est une œuvre architecturale protégée en France, et l'uniforme Air France une création de mode. Leur représentation stylisée sert ici un programme mené **avec** Groupe ADP et Air France : faire valider ces décors et ces tenues par les deux partenaires avant toute mise en ligne publique, comme pour les logos. Non vérifié : la ceinture rouge des PNC (vue sur des photos, pas confirmée par une source écrite).
+
 Related: [Vision](vision.md), [Scènes & animations](scenes-animations.md)

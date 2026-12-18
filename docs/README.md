@@ -16,6 +16,7 @@ Point d'entrée unique. **Toute nouvelle session (humaine ou IA) commence ici**,
 - [Direction artistique](direction-artistique.md): DA « Livrée & Signalétique », palette, typo, composants, logos, livrée 3D
 - [Scènes & animations](scenes-animations.md): scènes métier 2.5D, personnages articulés, cadrage
 - [Parcours apprenant](parcours-apprenant.md): personas, besoins des étudiants, principes de contenu (approche centrée utilisateur)
+- [Audit exigences Air France](audit-formations-air-france.md): niveaux et certifications d'anglais exigés par métier, couverture de la plateforme, manques
 - [Contenu pédagogique](contenu-pedagogique.md): parcours métier, niveaux, missions, types de questions, comment en ajouter
 - [Gamification](gamification.md): XP, grades, badges, vies, étoiles, série
 - [Inscription au programme](inscription.md): formulaire, données collectées, RGPD

@@ -1,31 +1,29 @@
 import { burst, sparkles, wait } from './fx.js'
 import { place, SKIN } from './people.js'
 import { ambientWalkers } from './checkin.js'
+import { hall2E } from './cdg.js'
 
 // Poste d'inspection filtrage (scène « security ») : tapis, tunnel à rayons X, écran, portique.
 
 const BOTTLE = '<rect x="-6" y="-22" width="12" height="26" rx="3" fill="none" stroke="#FF2A2A" stroke-width="2.5"/><rect x="-3" y="-28" width="6" height="7" fill="none" stroke="#FF2A2A" stroke-width="2.5"/>'
 
 export function buildSecurity(svg, ui) {
-  const tiles = Array.from({ length: 21 }, (_, i) => `<rect x="${i * 80}" y="96" width="2" height="520" fill="#D9DDE3"/>`).join('')
-  const floorLines = Array.from({ length: 17 }, (_, i) => {
-    const x = -800 + i * 200
-    return `<line x1="${800 + (x - 800) * 0.55}" y1="640" x2="${x}" y2="900" stroke="#C6CBD2" stroke-width="2"/>`
-  }).join('')
+  const hall = hall2E({ id: 'sc', vx: 760, carpet: false })
   const rollerIn = Array.from({ length: 12 }, (_, i) => `<rect x="${470 + i * 30}" y="706" width="18" height="6" rx="3" fill="#5A606B"/>`).join('')
 
   svg.innerHTML = `
-  <defs><clipPath id="scanclip"><rect x="8" y="8" width="164" height="108" rx="3"/></clipPath></defs>
-  <rect width="1600" height="640" fill="#E7EAEE"/>${tiles}
-  <rect width="1600" height="96" fill="#2A2E36"/>
-  <rect x="0" y="90" width="1600" height="6" fill="#FFC72C"/>
-  <g transform="translate(560 26)">
+  <defs><clipPath id="scanclip"><rect x="8" y="8" width="164" height="108" rx="3"/></clipPath>${hall.defs}</defs>
+  ${hall.svg}
+  <g transform="translate(560 150)">
+    <line x1="30" y1="-200" x2="30" y2="0" stroke="#3A3F4A" stroke-width="2"/><line x1="330" y1="-200" x2="330" y2="0" stroke="#3A3F4A" stroke-width="2"/>
+    <rect x="-8" y="-8" width="370" height="62" fill="#16181E"/>
     <rect width="46" height="46" fill="#FFC72C"/>
     <path d="M23,8 L36,14 L36,24 C36,32 30,38 23,40 C16,38 10,32 10,24 L10,14 Z" fill="#16181E"/>
     <text x="60" y="22" font-family="Hind, Arial" font-weight="700" font-size="19" fill="#FFFFFF" letter-spacing="1">CONTRÔLE SÛRETÉ</text>
     <text x="60" y="42" font-family="Hind, Arial" font-size="16" fill="#C3C8DA" letter-spacing="1">SECURITY CHECK</text>
   </g>
-  <g transform="translate(1100 140)">
+  <g transform="translate(1040 200)">
+    <rect x="200" y="150" width="14" height="300" fill="#8A909B"/>
     <rect width="420" height="150" rx="4" fill="#FFFFFF" stroke="#C9CED6"/>
     <text x="20" y="38" font-family="Hind, Arial" font-weight="700" font-size="16" fill="#051039">LIQUIDES · LIQUIDS</text>
     <text x="20" y="66" font-family="Hind, Arial" font-size="14" fill="#4A5272">100 ml max par contenant</text>
@@ -33,7 +31,6 @@ export function buildSecurity(svg, ui) {
     <rect x="300" y="30" width="34" height="56" rx="6" fill="none" stroke="#051039" stroke-width="3"/><rect x="310" y="20" width="14" height="12" fill="#051039"/>
     <rect x="350" y="46" width="40" height="40" rx="4" fill="none" stroke="#051039" stroke-width="3" stroke-dasharray="5 4"/>
   </g>
-  <rect y="640" width="1600" height="260" fill="#D5D9DF"/>${floorLines}
   <g class="L-walk"></g>
   <g class="L-queue"></g>
 

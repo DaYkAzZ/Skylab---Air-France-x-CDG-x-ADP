@@ -28,11 +28,14 @@ export function planeSvg(id = 'p', livery = 'skylab') {
     <path d="M-150,8 L189,8 C181,16 162,24 130,24 L-120,24 C-132,24 -142,18 -150,8 Z" fill="#E6E7EA"/>
     ${partner ? '' : '<rect x="-140" y="4.5" width="322" height="2.5" fill="#D7141F"/>'}
     <g fill="#16181E">${windows}</g>
-    <path d="M160,-15 L177,-11 L182,-4 L162,-5 Z" fill="#16181E"/>
+    ${partner
+      ? '<path d="M150,-16 C164,-18 177,-13 187,-4 L184,0 C173,-6 161,-7 148,-6 Z" fill="#16181E"/>'
+      : '<path d="M160,-15 L177,-11 L182,-4 L162,-5 Z" fill="#16181E"/>'}
     <rect x="135" y="-16" width="10" height="20" rx="2" fill="none" stroke="#C9CCD3" stroke-width="1.5"/>
     ${title}
     <text x="-178" y="-1" font-family="'B612 Mono', monospace" font-weight="700" font-size="7" fill="#051039">F-SKYL</text>
     <path d="M-15,10 L-100,36 L-84,39 L32,14 Z" fill="#C9CCD3"/>
+    ${partner ? '<path d="M-100,36 C-110,30 -114,20 -112,10 L-106,11 C-106,21 -100,30 -90,37 Z" fill="#B8BEC8"/>' : ''}
     <rect x="12" y="15" width="10" height="10" fill="#C9CCD3"/>
     <rect x="-30" y="20" width="72" height="23" rx="11.5" fill="#F4F4F1" stroke="#C9CCD3" stroke-width="1.5"/>
     <ellipse cx="41" cy="31.5" rx="5" ry="10" fill="#6E7480"/>

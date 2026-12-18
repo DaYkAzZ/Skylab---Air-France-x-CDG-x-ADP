@@ -44,7 +44,7 @@ Point de départ de la refonte v0.5 du contenu. Avant d'écrire une seule questi
 
 ## Ce qu'on ne sait pas encore (à valider avec des étudiants et les partenaires)
 
-- Les niveaux réellement exigés par poste chez Air France, Groupe ADP et les sous-traitants (les annonces citent souvent un niveau B1-B2 ou un score TOEIC, à confirmer poste par poste).
+- ~~Les niveaux réellement exigés par poste~~ : établis pour Air France dans l'[audit du 2026-12-18](audit-formations-air-france.md) (PNC et escale B1 à B2 via LILATE / Linguaskill, TOEIC refusé ; pilote OACI 5 + TOEIC 850). Reste à confirmer pour Groupe ADP et les sous-traitants.
 - Les situations les plus fréquentes au comptoir et en sûreté à CDG : à recueillir auprès des agents pendant les cours en présentiel.
 - Un test de positionnement en début de parcours plutôt que le niveau déclaré à l'inscription.
 

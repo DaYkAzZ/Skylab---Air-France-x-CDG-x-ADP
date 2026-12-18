@@ -31,11 +31,18 @@ export function buildRamp(svg, ui) {
     ${planeDefs('r')}
   </defs>
   <rect width="1600" height="440" fill="url(#rsky)"/>
-  <g fill="#B9C2CE">
-    <rect x="0" y="300" width="1600" height="140"/>
+  <!-- Tour de contrôle et coque du terminal 2E vus depuis l'aire de trafic -->
+  <g transform="translate(1470 0)">
+    <rect x="-7" y="150" width="14" height="200" fill="#A7B0BC"/>
+    <path d="M-34,150 L34,150 L26,124 L-26,124 Z" fill="#7F8FA3"/>
+    <path d="M-38,124 L38,124 L30,112 L-30,112 Z" fill="#DCE2EA"/>
+    <rect x="-2" y="88" width="4" height="24" fill="#A7B0BC"/>
   </g>
-  <g fill="#8FA3BF" opacity=".9">${Array.from({ length: 20 }, (_, i) => `<rect x="${i * 82 + 6}" y="318" width="70" height="60" rx="2"/>`).join('')}</g>
-  <path d="M0,300 C400,250 1200,250 1600,300 Z" fill="#CBD3DD"/>
+  <rect x="0" y="330" width="1600" height="110" fill="#8FA3BF"/>
+  <g fill="#C9D3DE">${Array.from({ length: 33 }, (_, i) => `<rect x="${i * 50}" y="330" width="3" height="110"/>`).join('')}</g>
+  <path d="M-80,350 C120,228 1480,228 1680,350 L1680,336 C1480,214 120,214 -80,336 Z" fill="#E6E9EE"/>
+  <path d="M-80,336 C120,214 1480,214 1680,336 L1680,350 C1480,262 120,262 -80,350 Z" fill="#B7BFCA"/>
+  <g stroke="#D4DAE2" stroke-width="3">${Array.from({ length: 24 }, (_, i) => { const x = -40 + i * 72; return `<line x1="${x}" y1="${340 - 0.9 * Math.sin((Math.PI * (x + 80)) / 1760) * 90}" x2="${x}" y2="${348 - 0.6 * Math.sin((Math.PI * (x + 80)) / 1760) * 70}"/>` }).join('')}</g>
   <rect x="1320" y="350" width="280" height="40" fill="#9AA3AE"/><rect x="1300" y="350" width="40" height="90" fill="#8A929C"/>
   <rect y="440" width="1600" height="460" fill="#C3C8D0"/>
   <path d="M1600,520 C1200,560 900,600 820,900" fill="none" stroke="#FFC72C" stroke-width="10"/>

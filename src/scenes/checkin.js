@@ -1,6 +1,7 @@
 import { burst, h, rand, sparkles, toLayer, wait } from './fx.js'
 import { planeDefs, planeSvg } from './flight.js'
 import { place, SKIN } from './people.js'
+import { gateSign, hall2E, yellowSign } from './cdg.js'
 
 // Comptoir d'enregistrement (scène « terminal »), vue frontale en 2.5D.
 // Plans : baie vitrée et piste, voyageurs qui passent, file d'attente, agent, comptoir, tapis, passager.
@@ -40,35 +41,21 @@ export function ambientWalkers(layer, y, list) {
 }
 
 export function buildCheckin(svg, ui) {
-  const mullions = Array.from({ length: 11 }, (_, i) => `<rect x="${i * 160 - 5}" y="104" width="10" height="342" fill="#F7F8FA"/>`).join('')
-  const floorLines = Array.from({ length: 17 }, (_, i) => {
-    const x = -800 + i * 200
-    return `<line x1="${800 + (x - 800) * 0.55}" y1="640" x2="${x}" y2="900" stroke="#C6CBD2" stroke-width="2"/>`
-  }).join('')
-  const lights = Array.from({ length: 8 }, (_, i) => `<rect x="${60 + i * 200}" y="22" width="120" height="8" rx="4" fill="#FFFFFF" opacity=".9"/>`).join('')
+  const hall = hall2E({ id: 'ck', carpet: false })
   const curtain = Array.from({ length: 8 }, (_, i) => `<rect class="flap-strip" x="${1508 + i * 12}" y="566" width="10" height="148" fill="#2E323B"/>`).join('')
 
   svg.innerHTML = `
   <defs>
     <linearGradient id="winsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6E8DB8"/><stop offset="1" stop-color="#D9E1E8"/></linearGradient>
     <linearGradient id="belt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3A3F4A"/><stop offset="1" stop-color="#2A2E36"/></linearGradient>
-    ${planeDefs('w')}
+    ${planeDefs('w')}${hall.defs}
   </defs>
-  <rect width="1600" height="640" fill="#E3E7EC"/>
-  <rect width="1600" height="64" fill="#D3D8DF"/>${lights}
-  <rect x="0" y="104" width="1600" height="342" fill="url(#winsky)"/>
-  <rect x="0" y="372" width="1600" height="74" fill="#9AA58E"/>
-  <rect x="0" y="392" width="1600" height="26" fill="#8E949D"/>
-  <g transform="translate(470 380) scale(.42)"><g class="wplane">${planeSvg('w', 'partner')}</g></g>
-  ${mullions}
-  <rect x="0" y="262" width="1600" height="7" fill="#F7F8FA"/>
-  <rect x="0" y="446" width="1600" height="12" fill="#C9CED6"/>
-  <g transform="translate(760 78)">
-    <rect width="380" height="50" fill="#FFC72C"/>
-    <rect x="8" y="8" width="34" height="34" fill="#16181E"/><text x="25" y="34" text-anchor="middle" font-family="Archivo, Arial" font-weight="900" font-size="22" fill="#FFC72C">K</text>
-    <text x="56" y="32" font-family="Hind, Arial" font-weight="700" font-size="19" fill="#16181E" letter-spacing="1">ENREGISTREMENT · CHECK-IN</text>
-  </g>
+  ${hall.svg}
+  <g transform="translate(762 394) scale(.13)"><g class="wplane">${planeSvg('w', 'partner')}</g></g>
+  ${yellowSign(560, 170, 'ENREGISTREMENT · CHECK-IN', 'K')}
+  ${gateSign(150, 120, 0.9, 'K')}
   <g transform="translate(1180 150)">
+    <line x1="60" y1="-160" x2="60" y2="0" stroke="#3A3F4A" stroke-width="2"/><line x1="320" y1="-160" x2="320" y2="0" stroke="#3A3F4A" stroke-width="2"/>
     <rect width="380" height="196" rx="4" fill="#1A1C22"/>
     <text x="18" y="34" font-family="Archivo, Arial" font-weight="900" font-size="20" fill="#FFC72C">DÉPARTS</text>
     <text x="128" y="34" font-family="Hind, Arial" font-size="17" fill="#C3C8DA">DEPARTURES</text>
@@ -78,7 +65,6 @@ export function buildCheckin(svg, ui) {
       <text x="18" y="158" fill="#FFC72C">SKY317</text><text x="110" y="158" fill="#F2F3F7">NRT</text><text x="168" y="158" fill="#F2F3F7">M05</text><text x="226" y="158" fill="#F2F3F7">ON TIME</text>
     </g>
   </g>
-  <rect y="640" width="1600" height="260" fill="#D5D9DF"/>${floorLines}
   <g class="L-walk"></g>
   <g class="L-queue">
     <rect x="120" y="640" width="430" height="5" fill="#051039" opacity=".55"/>
@@ -117,7 +103,7 @@ export function buildCheckin(svg, ui) {
 
   ambientWalkers(q('.L-walk'), 668, [
     { s: 0.5, dir: 1, dur: 17000, delay: 3000, role: 'pilot', skin: SKIN.light, hair: 'grey', itemB: TROLLEY },
-    { s: 0.5, dir: 1, dur: 17000, delay: 2300, role: 'crew', skin: SKIN.brown, hairStyle: 'bun', itemB: TROLLEY },
+    { s: 0.5, dir: 1, dur: 17000, delay: 2300, role: 'crew', skirt: true, skin: SKIN.brown, hairStyle: 'bun', itemB: TROLLEY },
     { s: 0.52, dir: -1, dur: 21000, delay: 9000, top: '#B07B4E', skin: SKIN.light, hair: 'blond', hairStyle: 'long' },
   ])
   const queueLayer = q('.L-queue')

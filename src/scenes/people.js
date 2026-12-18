@@ -10,12 +10,15 @@ const HAIR = { black: '#1D1A19', brown: '#4A2F21', blond: '#C9A15B', grey: '#9A9
 
 const ROLES = {
   passenger: { top: '#1F8A84', pants: '#2B3245', shoes: '#16181E' },
-  agent: { top: '#051039', pants: '#051039', shoes: '#16181E', scarf: true, badge: true },
-  security: { top: '#1A1C22', pants: '#1A1C22', shoes: '#0E0F12', armband: true, hat: 'cap', capColor: '#1A1C22' },
-  ramp: { top: '#16267A', pants: '#16267A', shoes: '#16181E', vest: '#FFC72C', ears: true },
-  marshaller: { top: '#16267A', pants: '#16267A', shoes: '#16181E', vest: '#E74011', ears: true },
-  crew: { top: '#051039', pants: '#051039', shoes: '#16181E', scarf: true, badge: true },
-  pilot: { top: '#F4F4F1', pants: '#0B1229', shoes: '#0E0F12', tie: true, stripes: 4, hat: 'pilot' },
+  // Tenues d'après photos de référence (voir docs/direction-artistique.md) :
+  // escale et PNC en bleu marine avec chemise blanche et foulard tricolore, pilote en veste marine à galons dorés,
+  // sûreté en tenue sombre marquée SÛRETÉ, piste en gilet haute visibilité et bandes réfléchissantes.
+  agent: { top: '#0A1A4A', pants: '#0A1A4A', shoes: '#16181E', lapels: true, scarf: true, badge: true },
+  security: { top: '#1B2133', pants: '#1B2133', shoes: '#0E0F12', armband: true, shirt: '#BFD3E6' },
+  ramp: { top: '#16267A', pants: '#16267A', shoes: '#16181E', vest: '#FFC72C', ears: true, bands: true },
+  marshaller: { top: '#16267A', pants: '#16267A', shoes: '#16181E', vest: '#E74011', ears: true, bands: true },
+  crew: { top: '#0A1A4A', pants: '#0A1A4A', shoes: '#16181E', lapels: true, scarf: true, badge: true, belt: true },
+  pilot: { top: '#0B1229', pants: '#0B1229', shoes: '#0E0F12', lapels: true, tie: true, cuffs: 4, hat: 'pilot' },
 }
 
 // Points d'articulation (repère local)
@@ -40,6 +43,7 @@ function arm(side, o, skin, item = '') {
       <rect x="${sx - 7}" y="${sy - 4}" width="14" height="${J.elbow + 6}" rx="7" fill="${sleeve}"/>${band}${vest}
       <g class="j-fore-${side}" style="transform-origin:${sx}px ${sy + J.elbow}px">
         <rect x="${sx - 6.5}" y="${sy + J.elbow - 6}" width="13" height="46" rx="6.5" fill="${sleeve}"/>
+        ${o.cuffs ? Array.from({ length: o.cuffs }, (_, i) => `<rect x="${sx - 6.5}" y="${sy + J.elbow + 26 - i * 4}" width="13" height="2.2" fill="#D4AF37"/>`).join('') : ''}
         <rect x="${sx - 5.5}" y="${sy + J.elbow + 30}" width="11" height="6" fill="${skin}"/>
         <circle cx="${sx}" cy="${sy + J.elbow + 42}" r="7.5" fill="${skin}"/>
         <g class="j-item-${side}" transform="translate(${sx} ${sy + J.elbow + 42})">${item}</g>
@@ -52,9 +56,9 @@ function leg(side, o) {
   const shade = side === 'b' ? 'filter:brightness(.8)' : ''
   return `
     <g class="j-leg-${side}" style="transform-origin:${hx}px ${hy}px;${shade}">
-      <rect x="${hx - 9}" y="${hy - 4}" width="18" height="${J.knee + 8}" rx="8" fill="${o.pants}"/>
+      <rect x="${hx - 9}" y="${hy - 4}" width="18" height="${J.knee + 8}" rx="8" fill="${o.legs || o.pants}"/>
       <g class="j-shin-${side}" style="transform-origin:${hx}px ${hy + J.knee}px">
-        <rect x="${hx - 8}" y="${hy + J.knee - 6}" width="16" height="56" rx="7" fill="${o.pants}"/>
+        <rect x="${hx - 8}" y="${hy + J.knee - 6}" width="16" height="56" rx="7" fill="${o.legs || o.pants}"/>${o.bands ? `<rect x="${hx - 8}" y="${hy + J.knee + 22}" width="16" height="5" fill="#E6E9EE"/><rect x="${hx - 8}" y="${hy + J.knee + 32}" width="16" height="5" fill="#E6E9EE"/>` : ''}
         <path d="M${hx - 9},${hy + 102} L${hx + 6},${hy + 102} C${hx + 16},${hy + 102} ${hx + 21},${hy + 106} ${hx + 21},${hy + 110} L${hx - 9},${hy + 110} Z" fill="${o.shoes}"/>
       </g>
     </g>`
@@ -100,12 +104,20 @@ function torso(o) {
   let d = `<path d="M-22,-202 Q-30,-202 -30,-190 L-24,-114 Q-24,-104 -16,-104 L20,-104 Q28,-104 28,-114 L33,-190 Q33,-202 24,-202 Z" fill="${o.top}"/>`
   if (o.vest)
     d += `<path d="M-24,-196 L28,-196 L26,-118 L-21,-118 Z" fill="${o.vest}"/><rect x="-23" y="-160" width="50" height="6" fill="#E6E9EE"/><rect x="-22" y="-138" width="49" height="6" fill="#E6E9EE"/>`
-  if (o.scarf) d += `<path d="M-4,-202 L18,-202 L8,-184 Z" fill="#F4F4F1"/><path d="M-2,-202 L16,-202 L12,-192 L6,-176 L2,-190 Z" fill="#D7141F"/>`
-  if (o.tie) d += `<path d="M2,-202 L14,-202 L8,-196 Z" fill="#F4F4F1"/><path d="M6,-197 L10,-197 L12,-150 L8,-144 L4,-150 Z" fill="#0B1229"/>`
+  if (o.shirt) d += `<path d="M-22,-202 Q-30,-202 -30,-190 L-27,-150 L31,-150 L33,-190 Q33,-202 24,-202 Z" fill="${o.shirt}"/><path d="M2,-202 L14,-202 L8,-194 Z" fill="#E8EEF5"/>`
+  if (o.lapels) {
+    // veste croisée : col en V sur chemise blanche, revers plus sombres, rangée de boutons
+    d += `<path d="M-6,-202 L22,-202 L8,-168 Z" fill="#F4F4F1"/>`
+    d += `<path d="M-6,-202 L-2,-202 L8,-168 L4,-160 Z" fill="rgba(0,0,0,.28)"/><path d="M22,-202 L18,-202 L8,-168 L12,-160 Z" fill="rgba(0,0,0,.28)"/>`
+    d += `<circle cx="9" cy="-150" r="2" fill="#C9A24A"/><circle cx="9" cy="-132" r="2" fill="#C9A24A"/>`
+  }
+  if (o.scarf)
+    // foulard noué bleu, blanc, rouge
+    d += `<path d="M-2,-201 L18,-201 L14,-193 L2,-193 Z" fill="#F4F4F1"/><path d="M0,-198 L16,-198 L12,-192 L4,-192 Z" fill="#1E3A8A"/><circle cx="8" cy="-190" r="3.2" fill="#D7141F"/><path d="M6,-189 L1,-174 L6,-176 Z" fill="#D7141F"/><path d="M10,-189 L14,-176 L9,-177 Z" fill="#1E3A8A"/>`
+  if (o.belt) d += `<rect x="-24" y="-118" width="51" height="5" fill="#D7141F"/>`
+  if (o.tie) d += `<path d="M2,-202 L14,-202 L8,-196 Z" fill="#F4F4F1"/><path d="M6,-197 L10,-197 L12,-170 L8,-164 L4,-170 Z" fill="#0B1229"/>`
   if (o.badge) d += `<rect x="12" y="-178" width="13" height="8" rx="1" fill="#F4F4F1"/><rect x="12" y="-178" width="13" height="2.5" fill="#D7141F"/>`
-  if (o.stripes)
-    d += Array.from({ length: o.stripes }, (_, i) => `<rect x="${20 - i * 0}" y="${-201 + i * 3.2}" width="13" height="2" fill="#C9A24A"/>`).join('')
-  if (o.armband) d += `<text x="-14" y="-150" font-family="Hind, Arial" font-weight="700" font-size="9" fill="#FFC72C" letter-spacing=".5">SÛRETÉ</text>`
+  if (o.armband) d += `<text x="-14" y="-150" font-family="Hind, Arial" font-weight="700" font-size="9" fill="#FFC72C" letter-spacing=".5">SÛRETÉ</text><rect x="12" y="-178" width="13" height="8" rx="1" fill="#F4F4F1"/>`
   return d
 }
 
@@ -118,6 +130,7 @@ export function person(opts = {}) {
   const o = { ...ROLES[opts.role || 'passenger'] }
   if (opts.top) o.top = opts.top
   if (opts.pants) o.pants = opts.pants
+  if (opts.skirt) o.legs = opts.legs || '#2B2A30'
   const skin = opts.skin || SKIN.tan
   const hc = HAIR[opts.hair] || opts.hair || HAIR.black
   const hs = hair(opts.hairStyle || 'short', hc, o)
@@ -131,6 +144,7 @@ export function person(opts = {}) {
       ${hs.back}
       ${torso(o)}
       ${leg('f', o)}
+      ${opts.skirt ? `<path d="M-25,-118 L28,-118 L31,-62 L-27,-62 Z" fill="${o.pants}"/><path d="M-25,-118 L28,-118 L28,-112 L-25,-112 Z" fill="rgba(0,0,0,.15)"/>${o.belt ? '<rect x="-25" y="-120" width="53" height="5" fill="#D7141F"/>' : ''}` : ''}
       <g class="j-head" style="transform-origin:${nx}px ${ny}px">
         <rect x="-5" y="-214" width="14" height="16" fill="${skin}"/>
         <ellipse cx="4" cy="-228" rx="19" ry="21" fill="${skin}"/>

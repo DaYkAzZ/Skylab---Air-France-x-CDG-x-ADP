@@ -112,6 +112,45 @@ p { margin: 0; }
 .jobs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--sp-4); }
 .job { display: flex; gap: var(--sp-4); align-items: flex-start; transition: border-color var(--dur-base); }
 .job:hover { border-color: var(--navy-900); }
+/* Landing v0.6 : hero multi-métiers, tableau des métiers */
+.hero { display: flex; align-items: center; }
+.hero-scenes { position: absolute; inset: 0; animation: fade 0.9s ease-out both; }
+.hero .hero-overlay { background: linear-gradient(90deg, rgba(3, 10, 38, 0.96) 0%, rgba(3, 10, 38, 0.9) 34%, rgba(3, 10, 38, 0.35) 58%, rgba(3, 10, 38, 0) 75%); }
+.hero .hero-content { position: relative; inset: auto; transform: none; margin: 0 5vw; padding: 96px 0 48px; max-width: 540px; animation-name: rise; }
+.hero h1 { font-size: clamp(2.1rem, 3.6vw, 3.1rem); line-height: 1.05; }
+.hero-place { color: var(--sign-yellow); white-space: nowrap; display: inline-block; animation: rise 0.6s var(--ease-out) both; }
+.hero .hero-content p { font-size: var(--fs-md); margin: var(--sp-4) 0 var(--sp-5); max-width: 30em; }
+.hero-jobs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--sp-5); }
+.hero-job { position: relative; overflow: hidden; padding: 6px 10px; border-radius: var(--r-1); border: 1px solid var(--line); color: var(--ink-3); font-size: var(--fs-xs); font-weight: var(--fw-semibold); letter-spacing: 0.04em; text-transform: uppercase; transition: color var(--dur-fast), border-color var(--dur-fast); }
+.hero-job:hover { color: var(--ink); }
+.hero-job.on { color: var(--sign-yellow); border-color: var(--sign-yellow); }
+.hero-job-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--sign-yellow); transform-origin: left; animation: jobBar var(--rotate) linear both; }
+@keyframes jobBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.section-lead { color: var(--ink-2); font-size: var(--fs-md); margin-top: var(--sp-3); }
+.jobs-board { border-radius: var(--r-3); background: var(--tarmac-900); padding: var(--sp-2) var(--sp-3); }
+.jb-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 130px 130px; gap: var(--sp-4); align-items: center; width: 100%; padding: var(--sp-3); border-bottom: 1px solid rgba(255, 255, 255, 0.07); text-align: left; color: #f2f3f7; cursor: pointer; transition: background var(--dur-fast); }
+.jb-row:last-child { border-bottom: 0; }
+.jb-row:hover { background: rgba(255, 199, 44, 0.08); }
+.jb-code { font-size: var(--fs-md); color: var(--sign-yellow); }
+.jb-job b { display: block; font-size: var(--fs-md); }
+.jb-job small { color: #8a8f9c; font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: var(--tracking-caps); }
+.jb-need { font-size: var(--fs-sm); color: #b8bcc6; }
+.jb-go { justify-self: end; font-size: var(--fs-xs); font-weight: 700; color: #3ddc84; }
+.jobs-soon { margin-top: var(--sp-4); color: var(--ink-3); font-size: var(--fs-sm); }
+.jobs-soon .caps-label { display: inline; margin-right: var(--sp-2); color: var(--ink-2); }
+@media (prefers-reduced-motion: reduce) { .hero-job-bar { animation: none; } }
+@media (max-width: 700px) {
+  .hero { align-items: flex-end; min-height: 100svh; height: auto; }
+  .hero .hero-overlay { background: linear-gradient(0deg, rgba(3, 10, 38, 0.97) 45%, rgba(3, 10, 38, 0.3) 80%); }
+  .hero .hero-content { margin: 0 20px; padding: 0 0 32px; }
+  .hero .hero-content .row .btn { flex: 1 1 100%; }
+  .jb-row { grid-template-columns: 44px minmax(0, 1fr) auto; gap: var(--sp-2); }
+  .jb-need, .jb-go-txt { display: none; }
+  .jb-go { font-size: var(--fs-lg); }
+  .hero-nav { padding: var(--sp-4) 20px; }
+  .hero-nav .brand-name { font-size: var(--fs-md); }
+  .hero-nav .brand-name em { display: none; }
+}
 .cta-band { display: flex; justify-content: space-between; align-items: center; gap: var(--sp-5); flex-wrap: wrap; padding: var(--sp-7) var(--sp-6); border-radius: var(--r-3); border-top: 4px solid var(--red-600); }
 .cta-band h2 { font-size: var(--fs-2xl); margin: var(--sp-2) 0; }
 .cta-band p { color: var(--ink-2); }

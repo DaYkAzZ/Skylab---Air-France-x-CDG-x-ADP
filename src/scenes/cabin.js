@@ -130,7 +130,7 @@ export function buildCabin(svg, ui) {
   trolleyAct.innerHTML = `<rect x="-40" y="-150" width="80" height="140" rx="6" fill="#C9CED6"/><rect x="-36" y="-140" width="72" height="12" fill="#051039"/>
     <rect x="-34" y="-120" width="68" height="30" rx="3" fill="#E3E7EC"/><rect x="-34" y="-84" width="68" height="30" rx="3" fill="#E3E7EC"/>
     <rect x="-30" y="-166" width="14" height="18" rx="3" fill="#D7141F"/><rect x="-10" y="-170" width="10" height="22" rx="3" fill="#3BA0E3"/><circle cx="-26" cy="-6" r="6" fill="#16181E"/><circle cx="26" cy="-6" r="6" fill="#16181E"/>`
-  const crew = place(crewLayer, VP.x - 70 * sC, floorY(tC), sC * 2.1, { role: 'crew', skin: SKIN.light, hair: 'brown', hairStyle: 'bun', mood: 'happy', itemF: '<g class="cup" opacity="0"><path d="M-7,-8 L7,-8 L5,8 L-5,8 Z" fill="#FFFFFF" stroke="#C9CCD3"/></g>' })
+  const crew = place(crewLayer, VP.x - 70 * sC, floorY(tC), sC * 2.1, { role: 'crew', skirt: true, skin: SKIN.light, hair: 'brown', hairStyle: 'bun', mood: 'happy', itemF: '<g class="cup" opacity="0"><path d="M-7,-8 L7,-8 L5,8 L-5,8 Z" fill="#FFFFFF" stroke="#C9CCD3"/></g>' })
   const target = pax.find((p, k) => seats[k].d === 2.3 && seats[k].side > 0 && seats[k].aisle)
 
   return {

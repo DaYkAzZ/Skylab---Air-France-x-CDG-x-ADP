@@ -45,6 +45,7 @@ export default function App() {
           hasAccount={!!state.profile}
           onSignup={() => setView('signup')}
           onDemo={() => start('ps-welcome')}
+          onTry={start}
           onDashboard={() => setView('dashboard')}
         />
       )}

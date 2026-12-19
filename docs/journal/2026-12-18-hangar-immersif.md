@@ -18,10 +18,14 @@ tags: [journal, ux, ui, 2-5d, skylab]
 
 ## Vérifié
 
-- `vite build` OK. Les 6 baies parcourues dans le navigateur (1440 px et 375 px), aucune erreur console, y compris en changeant de baie en pleine animation.
+- `vite build` OK. Le 2026-12-18 : les 6 baies à 1440 px, les baies 01 et 02 à 375 px.
+- Complété le 2026-12-19 : baies 03 à 06 à 375 px, navigation au clavier, lancement d'une mission depuis le hangar. Aucune erreur console.
+- Non testé : `prefers-reduced-motion`.
 
 ## Reste à faire
 
+- Téléphone : placeur hors cadre (baie 03), onglets qui ne suivent pas la baie active, noms de métier tronqués.
+- Baie 06 : montant vitré devant « NOW HIRING ».
 - Faire réagir le décor à la progression (ex. tampon ou objet ajouté dans la baie quand le niveau est terminé).
 - Retour utilisateur sur le rythme des boucles et la lisibilité sur téléphone.
 

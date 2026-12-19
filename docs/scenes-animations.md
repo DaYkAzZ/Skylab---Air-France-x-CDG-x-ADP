@@ -52,6 +52,6 @@ Mapping : `scene` du parcours (`src/data/tracks/*.js`), surchargé par question.
 
 ## Poids
 
-App entière : 375 Ko de JS (120 Ko compressé). Les scènes 2.5D représentent environ 60 Ko.
+App entière en v0.7 : 418 Ko de JS (133 Ko compressé), contre 375 Ko (120 Ko compressé) en v0.5.
 
 Related: [Architecture technique](architecture.md), [Décision rendu](decisions/2026-12-18-tout-en-2-5d.md), [Contenu pédagogique](contenu-pedagogique.md)

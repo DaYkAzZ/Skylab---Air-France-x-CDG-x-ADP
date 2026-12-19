@@ -1,6 +1,6 @@
 ---
 title: État du projet
-date: 2026-12-18
+date: 2026-12-19
 tags: [etat, skylab]
 ---
 
@@ -9,11 +9,11 @@ tags: [etat, skylab]
 > [!IMPORTANT]
 > Mettre à jour cette note (et ajouter une entrée au [journal](journal/INDEX.md)) à chaque session qui modifie le projet.
 
-**Version :** prototype v0.7 · **Dernière mise à jour :** 2026-12-18
+**Version :** prototype v0.7 · **Dernière mise à jour :** 2026-12-19
 
 ## Ce qui fonctionne
 
-- **Rendu 100 % 2.5D** (SVG + Web Animations API) : la 3D (Three.js) a été retirée le 2026-12-18 ([décision](decisions/2026-12-18-tout-en-2-5d.md)). App entière : 375 Ko de JS (120 Ko compressé), contre plus de 1,4 Mo avant.
+- **Rendu 100 % 2.5D** (SVG + Web Animations API) : la 3D (Three.js) a été retirée le 2026-12-18 ([décision](decisions/2026-12-18-tout-en-2-5d.md)). App entière : 418 Ko de JS (133 Ko compressé), contre plus de 1,4 Mo avant.
 - **Contenu refondu à partir des besoins des étudiants** ([Parcours apprenant](parcours-apprenant.md)) : 6 parcours (agent·e d'escale, sûreté, piste, PNC, pilote/ATC, recrutement), niveaux A2 / B1 / B2 / niveau 4 OACI, **19 missions, 134 questions**, entièrement en anglais. Le français n'apparaît que via le bouton « Aide FR » de chaque question.
 - Exercices : dialogue (on entend un passager, un collègue ou un recruteur et on choisit sa réplique), écoute avec **accents** (britannique, américain, indien, australien) et version ralentie, phrase à compléter, phrase à reconstruire, QCM. Les réponses sont mélangées à l'affichage.
 - **Décors Paris-CDG** : hall voûté du terminal 2E derrière le comptoir et la sûreté, façade du 2E et tour côté piste, A350 Air France détaillé, tenues Air France / sûreté / piste refaites d'après photos ([DA](direction-artistique.md)). À faire valider par ADP et Air France.
@@ -37,6 +37,9 @@ tags: [etat, skylab]
 - Pas encore de test de positionnement : le niveau est choisi librement dans le tableau.
 - Pas de parcours Maintenance, fret, PMR, accueil ni coordination avion (annoncés « bientôt » sur la landing ; leur niveau d'anglais exigé reste « à préciser »).
 - **Logos partenaires** intégrés (`public/brand/`), à valider avec les partenaires avant toute mise en ligne publique. L'avion qui peut s'écraser porte une livrée neutre SkyLab ; la livrée Air France est réservée au hero, à la piste et au terminal.
+- **Hangar, petits défauts sur téléphone** : le placeur de la baie 03 est hors cadre ; la barre d'onglets ne défile pas jusqu'à la baie active quand on utilise les flèches de la scène ou à l'ouverture ; les noms de métier y sont tronqués (« Agent… »).
+- Hangar, baie 06 : un montant de la cloison vitrée passe devant le texte « NOW HIRING ».
+- Hangar : le mode `prefers-reduced-motion` est codé mais n'a pas été testé.
 - Le mode démo (sans inscription) crédite quand même l'XP.
 
 ## Reprendre le travail (nouvelle session)
@@ -44,13 +47,15 @@ tags: [etat, skylab]
 1. Lire ce fichier, puis [Parcours apprenant](parcours-apprenant.md) (le « pourquoi » du contenu) et [Contenu pédagogique](contenu-pedagogique.md) (le format des missions).
 2. Lancer : `npm install` puis `npm run dev` (http://localhost:5173). Une mission directe : `/?unit=ps-welcome`.
 3. Dernier commit poussé : le commit « feat: v0.7 » sur `origin/main` (voir `git log`). Hors commit volontairement : voir [Workflow git](workflow-git.md).
-4. Pour committer : relancer un agent Haiku de commit (l'ancien appartenait à la session précédente), cf. [Workflow git](workflow-git.md).
+4. Pour committer : directement depuis la session, ou via un agent Haiku à relancer, cf. [Workflow git](workflow-git.md).
 5. Préférences de l'utilisateur à respecter :
    - rendu **2.5D uniquement** (plus de 3D) ;
    - contenu **en anglais**, le français seulement en aide ;
    - toujours partir du besoin de l'**étudiant** qui vise un métier de l'aérien ;
    - « cours en physique » = cours **en présentiel** à CDG, jamais de cours de physique.
-6. En attente côté utilisateur : retour sur la v0.5 (niveaux, difficulté, scènes) et validation du contenu par les formateurs partenaires.
+   - **axe de travail actuel : UX et UI** (les programmes sont jugés bien avancés, annoncé le 2026-12-18).
+6. Par où reprendre côté UX/UI : les petits défauts du hangar listés dans les limites ci-dessus, puis la [roadmap](roadmap.md).
+7. En attente côté utilisateur : retour sur le hangar v0.7 (rythme des animations, lisibilité), sur la v0.5 (niveaux, difficulté, scènes) et validation du contenu par les formateurs partenaires.
 
 ## Prochaines étapes
 

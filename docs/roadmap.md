@@ -13,6 +13,11 @@ Fait :
 - ~~Hangar immersif~~ : une baie 2.5D animée par métier, travelling entre les baies, missions en ordres de mission (v0.7).
 - ~~Contenu centré apprenant~~ : 6 parcours métier, niveaux A2 → OACI 4, 19 missions en anglais (v0.5, [Parcours apprenant](parcours-apprenant.md)).
 
+En cours, **UX / UI** (axe choisi par l'utilisateur le 2026-12-18) :
+
+- Finitions du hangar sur téléphone (voir les limites dans [État du projet](etat-projet.md)).
+- Idée à valider : décor de chaque baie qui évolue avec la progression.
+
 À faire, par priorité (issue de l'approche utilisateur et de l'[audit Air France](audit-formations-air-france.md)) :
 
 0. **Production orale + préparation aux certifications** (LILATE, Linguaskill, PSY0 cadets, FCL.055 niveau 5) : l'audit du 2026-12-18 montre que c'est le principal manque pour réussir les sélections. Voir aussi le point 4.

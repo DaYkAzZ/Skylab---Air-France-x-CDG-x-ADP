@@ -1,6 +1,6 @@
 ---
 title: Architecture technique
-date: 2026-12-17
+date: 2026-12-19
 tags: [technique, skylab]
 ---
 
@@ -28,6 +28,9 @@ src/
   scenes/people.js        personnages articulés (7 tenues métier, visages, marche)
   scenes/fx.js            particules, fumée, étincelles (SVG)
   scenes/index.js         registre SCENES + point d'action FOCUS de chaque scène
+  scenes/hangar.js        hangar : 6 baies animées, parallaxe, buildHangar() → goTo() / destroy()
+  scenes/cdg.js           décor Paris-CDG commun (hall 2E, signalétique)
+  components/HangarScene.jsx  monte le hangar dans un <svg>, pilote la baie active
   components/Scene2D.jsx  monte une scène dans un <svg>, cadrage, événements
   components/             Landing, Signup, Dashboard, Lesson, Question, Result, Feedback
 docs/                     ce vault
